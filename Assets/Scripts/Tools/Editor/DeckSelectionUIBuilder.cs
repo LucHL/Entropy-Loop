@@ -12,7 +12,7 @@ public static class DeckSelectionUIBuilder
 {
     const string PrefabPath = "Assets/Prefabs/UI/Canvas/DeckSelectionList.prefab";
     // bouton commun du jeu (menu principal, paramètres)
-    const string GameButtonPrefabPath = "Assets/Prefabs/UI/Button/Menu & Settings/ButtonMenu.prefab";
+    const string GameButtonPrefabPath = "Assets/Prefabs/UI/Button/Menu/PlayButton.prefab";
     const string SpritesFolder = "Assets/Art/DeckSelection/";
     // polices de l'ATH (EntropyLoopHud) : Cinzel pour les titres et libellés, Comfortaa pour les paragraphes
     const string TitleFontPath = "Assets/Resources/UI/EntropyLoop/Fonts/Cinzel.ttf";
@@ -26,8 +26,8 @@ public static class DeckSelectionUIBuilder
     // fond indigo presque noir + halo violet diffus autour du livre (comme la maquette)
     // l'opacité du fond est appliquée par le DeckSelectionManager selon la scène
     static readonly Color BackdropColor = new Color32(6, 3, 18, 255);
-    const float MenuBackdropAlpha = 0.94f;
-    const float GameBackdropAlpha = 0.97f;
+    const float MenuBackdropAlpha = 1f;
+    const float GameBackdropAlpha = 1f;
     static readonly Color HaloColor = new Color32(90, 45, 160, 12);
     const float HaloMargin = 130; // marge transparente autour du livre dans BookGlow.png
     static readonly Color TitleColor = new(0.98f, 0.93f, 0.84f, 1f);
@@ -49,7 +49,7 @@ public static class DeckSelectionUIBuilder
 
     static readonly Vector2 BookSize = new(1320, 680);
     static readonly Vector2 BookPosition = new(0, 10);
-    static readonly Vector2 SelectButtonSize = new(340, 136);
+    static readonly Vector2 SelectButtonSize = new(340, 73);
 
     static Sprite rounded, spine, bookGlow;
     static Sprite obsidian;
@@ -330,28 +330,24 @@ public static class DeckSelectionUIBuilder
         AnchorCenter((RectTransform)instance.transform, SelectButtonSize, position);
         instance.transform.localScale = Vector3.one;
 
-        // le prefab appelle MainMenu.PlayGame : le DeckSelectionManager branche son propre listener
+        // même bouton que "Jouer" ; le DeckSelectionManager branche son propre listener
         Button button = instance.GetComponent<Button>();
         while (button.onClick.GetPersistentEventCount() > 0)
             UnityEditor.Events.UnityEventTools.RemovePersistentListener(button.onClick, 0);
         button.navigation = new Navigation { mode = Navigation.Mode.None };
-        ColorBlock colors = button.colors;
-        colors.disabledColor = DisabledButtonColor;
-        button.colors = colors;
 
-        // texte comme le bouton BOUTIQUE de l'ATH : Cinzel ivoire, sans gras
+        // bords dessinés et texte agrandis avec le bouton (dessin d'origine : 60 px de haut)
+        float k = SelectButtonSize.y / ((RectTransform)prefab.transform).sizeDelta.y;
+        if (instance.TryGetComponent(out Image image) && image.type == Image.Type.Sliced)
+            image.pixelsPerUnitMultiplier /= k;
+
         label = instance.GetComponentInChildren<TextMeshProUGUI>(true);
-        if (titleFont != null)
-            label.font = titleFont;
-        label.fontStyle = FontStyles.Normal;
-        label.color = Ivory;
         label.text = "SÉLECTIONNER CE DECK";
         label.enableAutoSizing = true;
-        label.fontSizeMin = 18;
-        label.fontSizeMax = 32;
-        label.textWrappingMode = TextWrappingModes.Normal;
-        label.rectTransform.offsetMin = new Vector2(34, 16);
-        label.rectTransform.offsetMax = new Vector2(-34, -16);
+        label.fontSizeMin = 12;
+        label.fontSizeMax *= k;
+        label.rectTransform.offsetMin *= k;
+        label.rectTransform.offsetMax *= k;
         return button;
     }
 
