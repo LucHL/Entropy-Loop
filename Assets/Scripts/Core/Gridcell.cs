@@ -62,7 +62,7 @@ public class GridCell : MonoBehaviour
             card.GetComponent<HandSlot>().ClearSlot();
             GameLoopManager.instance.DeselectCard();
         } else {
-            FloatingTextManager.instance.Show("No card selected");
+            FloatingTextManager.instance.Show("Aucune carte sélectionnée");
         }
     }
 

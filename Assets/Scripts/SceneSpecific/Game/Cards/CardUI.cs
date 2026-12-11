@@ -48,7 +48,7 @@ public class CardUI : MonoBehaviour, IPointerClickHandler
         if (GameLoopManager.instance != null && cardData != null) {
             ManaManager mana = GameLoopManager.instance.manaManager;
             if (!mana.HasEnoughMana(cardData.manaCost)) {
-                FloatingTextManager.instance.Show("Not enough mana");
+                FloatingTextManager.instance.Show("Pas assez de mana");
                 return;
             }
             GameLoopManager.instance.SetSelectedCard(this);

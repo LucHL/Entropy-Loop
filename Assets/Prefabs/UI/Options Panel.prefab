@@ -240,7 +240,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reset save =>
+  m_text: Sauvegarde
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -452,7 +452,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Gameplay
+  m_text: Jeu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b146bfa0ee0055e49ad11357b5c3e8b6, type: 2}
   m_sharedMaterial: {fileID: -916695844566524762, guid: b146bfa0ee0055e49ad11357b5c3e8b6, type: 2}
@@ -802,7 +802,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Clear log data =>
+  m_text: Journal d'erreurs
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -1016,7 +1016,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: QUALITY
+  m_text: "QUALIT\xC9"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -1464,7 +1464,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DEBUG
+  m_text: "D\xC9BOGAGE"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -1812,7 +1812,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: FONT SCALE
+  m_text: TAILLE DU TEXTE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -1949,7 +1949,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: FULL SCREEN
+  m_text: "PLEIN \xC9CRAN"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -2086,9 +2086,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'RESOLUTION
-
-'
+  m_text: "R\xC9SOLUTION"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -2596,7 +2594,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SFX VOLUME
+  m_text: VOLUME DES EFFETS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -2733,7 +2731,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: COLOR BLIND
+  m_text: DALTONISME
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -2906,7 +2904,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: VSYNC
+  m_text: SYNCHRO VERTICALE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -3080,7 +3078,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MUSIC VOLUME
+  m_text: VOLUME DE LA MUSIQUE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -3767,7 +3765,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MASTER VOLUME
+  m_text: "VOLUME G\xC9N\xC9RAL"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
   m_sharedMaterial: {fileID: 1498981088822054351, guid: 69c6bec369e15f244a01fcd462cda068, type: 2}
@@ -4984,7 +4982,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7985147046586307709, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_text
-      value: LOW
+      value: BASSE
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.size
@@ -4992,15 +4990,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[0].m_Text
-      value: LOW
+      value: BASSE
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[1].m_Text
-      value: MEDIUM
+      value: MOYENNE
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[2].m_Text
-      value: HIGH
+      value: HAUTE
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[3].m_Text
@@ -5412,7 +5410,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1582407549590160074, guid: eafb0f8ea6ea411599bed05d176c7a1d, type: 3}
       propertyPath: m_text
-      value: Gameplay
+      value: Jeu
       objectReference: {fileID: 0}
     - target: {fileID: 1582407549590160074, guid: eafb0f8ea6ea411599bed05d176c7a1d, type: 3}
       propertyPath: m_fontSizeMax
@@ -6437,7 +6435,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7985147046586307709, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_text
-      value: None
+      value: Aucun
       objectReference: {fileID: 0}
     - target: {fileID: 7985147046586307709, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_fontSizeMax
@@ -6449,19 +6447,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[0].m_Text
-      value: None
+      value: Aucun
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[1].m_Text
-      value: Protanopia
+      value: Protanopie
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[2].m_Text
-      value: Deuteranopia
+      value: "Deut\xE9ranopie"
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[3].m_Text
-      value: 'Tritanopia '
+      value: Tritanopie
       objectReference: {fileID: 0}
     - target: {fileID: 8827074895087774778, guid: a6a5e8eda77f4c01b9af78a5d8f84d8e, type: 3}
       propertyPath: m_Options.m_Options.Array.data[3].m_Color.a

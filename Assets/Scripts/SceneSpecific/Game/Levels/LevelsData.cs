@@ -9,6 +9,17 @@ public class SpawnAlgoData
     public int[] manaCost;
     public string difficulty;
     public string[] music;
+
+    // La difficulté reste en anglais dans levels_config.json : on ne traduit que l'affichage
+    public static string DifficultyLabel(string difficulty)
+    {
+        switch ((difficulty ?? "").Trim().ToLowerInvariant()) {
+            case "easy": return "Facile";
+            case "medium": return "Moyenne";
+            case "hard": return "Difficile";
+            default: return difficulty;
+        }
+    }
 }
 
 [Serializable]
