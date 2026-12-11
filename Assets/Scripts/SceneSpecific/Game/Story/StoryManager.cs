@@ -21,6 +21,8 @@ public class StoryManager : MonoBehaviour
     private float typingSpeed = 0.03f;
     private Coroutine typingCoroutine;
     private bool isTyping = false;
+    private bool storyEnded = false;
+    private int lastInputFrame = -1;
 
     void Awake()
     {
@@ -59,6 +61,11 @@ public class StoryManager : MonoBehaviour
 
     public void OnNextClicked()
     {
+        // Un clic sur le bouton Suivant déclenche aussi le clic souris de Update :
+        // on ne traite qu'une action par frame, et plus rien une fois l'histoire finie
+        if (!ConsumeInput())
+            return;
+
         if (isTyping) {
             CompleteCurrentLine();
             return;
@@ -73,6 +80,9 @@ public class StoryManager : MonoBehaviour
 
     public void OnSkipClicked()
     {
+        if (!ConsumeInput())
+            return;
+
         if (typingCoroutine != null)
             StopCoroutine(typingCoroutine);
 
@@ -113,19 +123,33 @@ public class StoryManager : MonoBehaviour
         }
     }
 
+    bool ConsumeInput()
+    {
+        if (storyEnded || lastInputFrame == Time.frameCount)
+            return false;
+        lastInputFrame = Time.frameCount;
+        return true;
+    }
+
     private void EndStory()
     {
+        if (storyEnded)
+            return;
+        storyEnded = true;
+
         BugTracker.Info("[StoryManager] End of story for level " + currentLevel.currentlevel + ".");
 
         if (GameManager.instance.nextStory == currentLevel.chaptersAfterGame) {
             string[] name = currentLevel.chaptersAfterGame.Split("t"); // "Chapter1/chpt1-1" => "1-1"
             name = name[2].Split("a"); // chpt1-1aft => 1-1aft => 1-1
-            chapterName.text = "Chapter " + name[0];
+            chapterName.text = "Chapitre " + name[0];
             popupEndStory.SetActive(true);
             return;
         }
 
-        backgroundImage.GetComponentInParent<Canvas>().gameObject.SetActive(false);
+        Canvas canvas = backgroundImage ? backgroundImage.GetComponentInParent<Canvas>() : null;
+        if (canvas)
+            canvas.gameObject.SetActive(false);
         LoadingScene.Instance.LoadGame();
     }
 

@@ -17,6 +17,9 @@ public class GameLoopManager : MonoBehaviour
     public CardUI selectedCard;
     public ManaManager manaManager;
     [SerializeField] GameObject settings;
+    [Tooltip("Icône du bouton qui ferme les paramètres (la même que dans le menu)")]
+    [SerializeField] Sprite settingsCloseIcon;
+    private Button settingsCloseButton;
 
     public bool isGameRunning = false;
     public List<GameObject> playerUnits = new();
@@ -53,7 +56,7 @@ public class GameLoopManager : MonoBehaviour
 
         LevelInformationFadeTextManager.instance.DisplayTextWithFade(
             currentLevel.ToString(),
-            GameManager.instance.currentLevelData.spawnAlgo.difficulty
+            SpawnAlgoData.DifficultyLabel(GameManager.instance.currentLevelData.spawnAlgo.difficulty)
         );
 
         if (GameModeManager.selectedDeck == null)
@@ -68,14 +71,50 @@ public class GameLoopManager : MonoBehaviour
         GameManager.instance.PauseGame();
         settings.SetActive(true);
         settings.transform.SetAsLastSibling();
+        EnsureSettingsCloseButton();
+    }
+
+    public void CloseSettings()
+    {
+        if (!settings || !GameManager.instance) return;
+        GameManager.instance.ResumeGame();
+        settings.SetActive(false);
+    }
+
+    // Dans le menu, la croix de fermeture est ajoutée dans la scène. En jeu, on la crée
+    // au même endroit pour pouvoir fermer les paramètres sans la touche Échap.
+    void EnsureSettingsCloseButton()
+    {
+        if (settingsCloseButton) {
+            settingsCloseButton.transform.SetAsLastSibling();
+            return;
+        }
+
+        var go = new GameObject("Close Settings", typeof(RectTransform), typeof(Image), typeof(Button));
+        go.layer = settings.layer;
+        go.tag = "BlockClick";
+        var rect = (RectTransform)go.transform;
+        rect.SetParent(settings.transform, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+        rect.anchoredPosition = new Vector2(826.9f, 416f);
+        rect.sizeDelta = new Vector2(100f, 100f);
+
+        var image = go.GetComponent<Image>();
+        image.sprite = settingsCloseIcon;
+        image.preserveAspect = true;
+        if (!settingsCloseIcon) image.color = new Color(1f, 1f, 1f, 0f);
+
+        settingsCloseButton = go.GetComponent<Button>();
+        settingsCloseButton.targetGraphic = image;
+        settingsCloseButton.onClick.AddListener(CloseSettings);
+        rect.SetAsLastSibling();
     }
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape)) {
             if (GameManager.instance.isPaused) {
-                GameManager.instance.ResumeGame();
-                settings.SetActive(false);
+                CloseSettings();
             } else {
                 OpenSettings();
             }
@@ -159,9 +198,9 @@ public class GameLoopManager : MonoBehaviour
         buttonNextOrRestart.onClick.RemoveListener(GameManager.instance.SetNextLevel);
         buttonNextOrRestart.onClick.RemoveListener(RestartGame);
         if (isPlayerVictorious) {
-            popupEndGame.GetComponentInChildren<TextMeshProUGUI>().text = "You win";
+            popupEndGame.GetComponentInChildren<TextMeshProUGUI>().text = "Victoire";
 
-            buttonNextOrRestart.GetComponentInChildren<TextMeshProUGUI>().text = "Next";
+            buttonNextOrRestart.GetComponentInChildren<TextMeshProUGUI>().text = "Suivant";
             buttonNextOrRestart.onClick.AddListener(GameManager.instance.SetNextLevel);
             GetComponent<EntropyLoopHud>()?.ShowResult(true);
             return;
