@@ -31,11 +31,12 @@ public class DeckSelectionManager : MonoBehaviour
 
     [Header("Style")]
     public Image backdrop;
-    [Range(0f, 1f)] public float menuBackdropAlpha = 0.94f;
+    [Range(0f, 1f)] public float menuBackdropAlpha = 1f;
     // en jeu, le plateau et l'ATH derrière sont chargés : on assombrit davantage pour garder du contraste
-    [Range(0f, 1f)] public float gameBackdropAlpha = 0.97f;
+    [Range(0f, 1f)] public float gameBackdropAlpha = 1f;
     public Color lockedCardColor = new(0.35f, 0.35f, 0.4f, 1f);
     [Range(0f, 1f)] public float disabledTextAlpha = 0.5f;
+    public Color disabledButtonColor = new(0.55f, 0.53f, 0.6f, 1f);
     public Vector2 cardSpacing = new(22f, 24f);
     public float maxCardHeight = 300f;
 
@@ -243,6 +244,10 @@ public class DeckSelectionManager : MonoBehaviour
     void SetButtonInteractable(Button button, bool interactable)
     {
         button.interactable = interactable;
+        // bouton dessiné sans image "désactivé" (ex. PlayButton) : on l'assombrit nous-mêmes
+        if (button.transition == Selectable.Transition.SpriteSwap && button.targetGraphic is Image image
+            && button.spriteState.disabledSprite == image.sprite)
+            image.color = interactable ? Color.white : disabledButtonColor;
         foreach (TMP_Text label in button.GetComponentsInChildren<TMP_Text>(true))
             label.alpha = interactable ? 1f : disabledTextAlpha;
     }

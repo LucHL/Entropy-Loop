@@ -16,6 +16,15 @@ public class LevelButtonSkin : MonoBehaviour
     public TextMeshProUGUI numberText;
     public TextMeshProUGUI titleText;
 
+    [Header("Icône d'état (dans la case de gauche, à la place du numéro)")]
+    [Tooltip("Icône d'état à gauche et cadres sans symbole. Décoché : numéro à gauche et symbole dessiné à droite.")]
+    [SerializeField] bool useStateIcon = true;
+    [SerializeField] Color lockedFrameColor = new Color32(120, 110, 135, 255);
+    public Image stateIcon;
+    [SerializeField] Sprite iconCompleted;
+    [SerializeField] Sprite iconCurrent;
+    [SerializeField] Sprite iconLocked;
+
     [Header("Sprites")]
     [SerializeField] Sprite normal;
     [SerializeField] Sprite normalSelected;
@@ -61,20 +70,26 @@ public class LevelButtonSkin : MonoBehaviour
         if (image == null)
             return;
 
+        // Avec l'icône d'état, on prend les cadres sans symbole (la coche / le cadenas dessinés à droite
+        // deviendraient minuscules en petit et feraient doublon) ; un niveau verrouillé est assombri.
+        bool iconFrames = useStateIcon && stateIcon != null;
+        Sprite lockedFrame = iconFrames ? normal : locked;
         Sprite baseSprite = state switch {
+            LevelState.Completed when iconFrames => isCurrent ? normalSelected : normal,
             LevelState.Completed => isCurrent ? completedSelected : completed,
-            LevelState.Locked => locked,
+            LevelState.Locked => lockedFrame,
             _ => isCurrent ? normalSelected : normal,
         };
-        Sprite highlight = state == LevelState.Completed ? completedSelected : normalSelected;
+        Sprite highlight = state == LevelState.Completed && !iconFrames ? completedSelected : normalSelected;
 
         image.sprite = baseSprite;
+        image.color = iconFrames && state == LevelState.Locked ? lockedFrameColor : Color.white;
         button.transition = Selectable.Transition.SpriteSwap;
         button.spriteState = new SpriteState {
             highlightedSprite = highlight,
             pressedSprite = highlight,
             selectedSprite = baseSprite,
-            disabledSprite = locked,
+            disabledSprite = lockedFrame,
         };
         button.interactable = state != LevelState.Locked;
 
@@ -83,5 +98,18 @@ public class LevelButtonSkin : MonoBehaviour
             numberText.color = color;
         if (titleText != null)
             titleText.color = color;
+
+        // l'icône d'état remplace le numéro quand elle existe pour cet état
+        Sprite icon = !useStateIcon ? null : state switch {
+            LevelState.Completed => iconCompleted,
+            LevelState.Locked => iconLocked,
+            _ => isCurrent ? iconCurrent : null,
+        };
+        if (stateIcon != null) {
+            stateIcon.sprite = icon;
+            stateIcon.enabled = icon != null;
+        }
+        if (numberText != null)
+            numberText.enabled = stateIcon == null || icon == null;
     }
 }

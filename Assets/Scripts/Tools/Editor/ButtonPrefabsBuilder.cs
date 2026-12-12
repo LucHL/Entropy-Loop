@@ -14,6 +14,7 @@ public static class ButtonPrefabsBuilder
     const string GameArt = "Assets/Art/Button/Boutons jeu/";
     const string SettingsArt = "Assets/Art/Button/Boutons Settings/";
     const string MenuArt = "Assets/Art/Button/Boutons Menu du jeu/";
+    const string LevelIconsArt = "Assets/Art/Button/Icones niveau/";
     const string GameOut = "Assets/Prefabs/UI/Button/Jeu/";
     const string SettingsOut = "Assets/Prefabs/UI/Button/Settings/";
     const string MenuOut = "Assets/Prefabs/UI/Button/Menu/";
@@ -57,6 +58,7 @@ public static class ButtonPrefabsBuilder
         ConfigureSprites(GameArt);
         ConfigureSprites(SettingsArt);
         ConfigureSprites(MenuArt);
+        ConfigureSprites(LevelIconsArt);
 
         titleFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(TitleFontPath);
         bodyFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BodyFontPath);
@@ -153,7 +155,7 @@ public static class ButtonPrefabsBuilder
         Stretch(text.rectTransform);
         text.rectTransform.offsetMin = new Vector2(iconOnLeft ? iconWidth : 18, 8);
         text.rectTransform.offsetMax = new Vector2(iconOnLeft ? -18 : -iconWidth, -8);
-        AutoSize(text, 12, 20);
+        FixedLabel(root, text, 20);
 
         Save(root, GameOut + prefabName + ".prefab");
     }
@@ -184,15 +186,30 @@ public static class ButtonPrefabsBuilder
         title.rectTransform.offsetMax = new Vector2(-90 * Scale, -8);
         AutoSize(title, 14, 22);
 
+        // icône d'état dans la même case que le numéro (coche, triangle "jouer", cadenas)
+        Image stateIcon = AddImage(CreateRect("StateIcon", root), Color.white);
+        stateIcon.raycastTarget = false;
+        stateIcon.preserveAspect = true;
+        RectTransform iconRect = stateIcon.rectTransform;
+        iconRect.anchorMin = numberRect.anchorMin;
+        iconRect.anchorMax = numberRect.anchorMax;
+        iconRect.pivot = numberRect.pivot;
+        iconRect.offsetMin = numberRect.offsetMin + new Vector2(10, 10);
+        iconRect.offsetMax = numberRect.offsetMax - new Vector2(10, 10);
+
         LevelButtonSkin skin = root.gameObject.AddComponent<LevelButtonSkin>();
         skin.numberText = number;
         skin.titleText = title;
+        skin.stateIcon = stateIcon;
         SetFields(skin,
             ("normal", normal),
             ("normalSelected", LoadSprite(GameArt, "level_button_selected")),
             ("completed", LoadSprite(GameArt, "level_button_completed")),
             ("completedSelected", LoadSprite(GameArt, "level_button_completed_selected")),
-            ("locked", LoadSprite(GameArt, "level_button_locked")));
+            ("locked", LoadSprite(GameArt, "level_button_locked")),
+            ("iconCompleted", LoadSprite(LevelIconsArt, "level_state_completed")),
+            ("iconCurrent", LoadSprite(LevelIconsArt, "level_state_current")),
+            ("iconLocked", LoadSprite(LevelIconsArt, "level_state_locked")));
         skin.SetState(LevelButtonSkin.LevelState.Available);
 
         Save(root, GameOut + "LevelButton.prefab");
@@ -252,7 +269,7 @@ public static class ButtonPrefabsBuilder
 
         TextMeshProUGUI text = CreateText("Label", root, label, 18, Ivory, TextAlignmentOptions.Center, font: titleFont);
         Stretch(text.rectTransform, 8);
-        AutoSize(text, 12, 18);
+        FixedLabel(root, text, 18);
 
         Save(root, SettingsOut + prefabName + ".prefab");
     }
@@ -558,6 +575,19 @@ public static class ButtonPrefabsBuilder
         text.color = Ivory;
         text.alignment = alignment;
         text.fontStyle = FontStyles.Normal;
+    }
+
+    // Taille de texte fixe (la même sur tous les boutons du même type) : c'est le bouton qui s'élargit
+    static void FixedLabel(RectTransform root, TMP_Text text, float size)
+    {
+        text.enableAutoSizing = false;
+        text.fontSize = size;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.overflowMode = TextOverflowModes.Overflow;
+
+        ButtonFitToLabel fit = root.gameObject.AddComponent<ButtonFitToLabel>();
+        SetFields(fit, ("label", text), ("minWidth", (object)root.sizeDelta.x));
+        fit.Fit();
     }
 
     static void AutoSize(TMP_Text text, float min, float max)

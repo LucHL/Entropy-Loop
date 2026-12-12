@@ -68,7 +68,7 @@ public class DeckManager : MonoBehaviour
 
             UpdateNbrCardInDeck();
         } else {
-            FloatingTextManager.instance.Show("Deck is empty");
+            FloatingTextManager.instance.Show("La pioche est vide");
             BugTracker.Info("Deck is empty.");
         }
     }
@@ -92,7 +92,7 @@ public class DeckManager : MonoBehaviour
 
     bool CheckIfHandIsFull() {
         if (handSlots.All(slot => !slot.IsEmpty())) {
-            FloatingTextManager.instance.Show("Hand is full");
+            FloatingTextManager.instance.Show("Votre main est pleine");
             return true;
         }
         return false;
