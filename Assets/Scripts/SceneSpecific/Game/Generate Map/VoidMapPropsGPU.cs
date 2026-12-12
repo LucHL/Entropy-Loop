@@ -164,34 +164,37 @@ public class VoidMapPropsGPU : MonoBehaviour
         NavMeshModifier mod = g.gameObject.AddComponent<NavMeshModifier>();
         mod.ignoreFromBuild = true;
 
-        BuildBushes(g);
-        BuildFlowers(g);
-        BuildMushrooms(g);
-        BuildStumpsAndLogs(g);
-        BuildPines(g);
-        BuildBenches(g);
-        BuildCampfires(g);
-        BuildGrassTufts(g);
-        BuildBoulders(g);
-        BuildCrystals(g);
-        BuildRuins(g);
-        // Arena deliberately kept free of ropes, flags, barriers and props.
+        if (!gen.generateBiomes)
+        {
+            BuildBushes(g);
+            BuildFlowers(g);
+            BuildMushrooms(g);
+            BuildStumpsAndLogs(g);
+            BuildPines(g);
+            BuildBenches(g);
+            BuildCampfires(g);
+            BuildGrassTufts(g);
+            BuildBoulders(g);
+            BuildCrystals(g);
+            BuildRuins(g);
+            // Arena deliberately kept free of ropes, flags, barriers and props.
 
-        if (gen.phase >= 1)
-        {
-            if (buildFences)           BuildFences(g);
-            if (buildBarrelsAndCrates) BuildBarrelsAndCrates(g);
-            if (buildWell)             BuildWell(g);
-            if (buildLanterns)         BuildLanterns(g);
-            if (buildSignposts)        BuildSignposts(g);
-            BuildHayBales(g);
-        }
-        if (gen.phase >= 2)
-        {
-            if (buildPontoon)  BuildPontoon(g);
-            BuildLilyPads(g);
-            BuildReeds(g);
-            if (buildLakePath) BuildLakePath(g);
+            if (gen.phase >= 1)
+            {
+                if (buildFences)           BuildFences(g);
+                if (buildBarrelsAndCrates) BuildBarrelsAndCrates(g);
+                if (buildWell)             BuildWell(g);
+                if (buildLanterns)         BuildLanterns(g);
+                if (buildSignposts)        BuildSignposts(g);
+                BuildHayBales(g);
+            }
+            if (gen.phase >= 2)
+            {
+                if (buildPontoon)  BuildPontoon(g);
+                BuildLilyPads(g);
+                BuildReeds(g);
+                if (buildLakePath) BuildLakePath(g);
+            }
         }
 
         // Props animés (houle légère via VoidPropFloat) : groupe séparé,
@@ -199,7 +202,7 @@ public class VoidMapPropsGPU : MonoBehaviour
         Transform gDyn = Group("PropsDynamic", parent);
         NavMeshModifier modDyn = gDyn.gameObject.AddComponent<NavMeshModifier>();
         modDyn.ignoreFromBuild = true;
-        BuildFireflies(gDyn);
+        if (!gen.generateBiomes || gen.ActiveBiome == VoidMapBiome.Forest) BuildFireflies(gDyn);
         BuildClouds(gDyn);
         BuildFloatingIslands(gDyn);
 
@@ -277,6 +280,17 @@ public class VoidMapPropsGPU : MonoBehaviour
         matVoidGlow     = NewMatEmissive(std, new Color(0.62f, 0.40f, 0.85f), 1.9f);   // lavande #8e5dbc
         matGhostPurple  = NewMatGhost(std, new Color(0.45f, 0.20f, 0.80f), 0.16f);
 
+        if (gen.generateBiomes)
+        {
+            var palette = VoidMapBiomeCatalog.Get(gen.ActiveBiome);
+            matMoss.color = palette.ground;
+            matLeaf.color = palette.foliage;
+            matVoidRock.color = palette.rockDark;
+            matStone.color = palette.rock;
+            matStoneDark.color = palette.rockDark;
+            matWoodDark.color = palette.wood;
+        }
+
         // Corruption globale des props : tout le décor sombre vers le violet
         // profond du néant (#1f132b) à mesure que la phase avance, pour rester
         // cohérent avec le sol étoilé violet et le ciel corrompus.
@@ -316,7 +330,7 @@ public class VoidMapPropsGPU : MonoBehaviour
 
     Material NewMat(Shader shader, Color color, float smooth)
     {
-        Material m = new Material(shader);
+        Material m = gen.TrackGeneratedAsset(new Material(shader));
         if (m.HasProperty("_BaseColor"))  m.SetColor("_BaseColor", color);
         if (m.HasProperty("_Color"))      m.SetColor("_Color", color);
         if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", smooth);
@@ -337,7 +351,7 @@ public class VoidMapPropsGPU : MonoBehaviour
     // Matériau fantôme semi-transparent (halo du trou noir, rayon de siphon)
     Material NewMatGhost(Shader shader, Color color, float alpha)
     {
-        Material m = new Material(shader);
+        Material m = gen.TrackGeneratedAsset(new Material(shader));
         Color c = new Color(color.r, color.g, color.b, alpha);
         if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
         if (m.HasProperty("_Color"))     m.SetColor("_Color", c);
@@ -369,7 +383,7 @@ public class VoidMapPropsGPU : MonoBehaviour
         if (gen.IsInsideArena(pos, 1.5f)) return false;
         if (r > gen.islandRadius - 2.5f)    return false;
         if (gen.IsInsideLake(pos))          return false;
-        if (gen.phase >= 3 && Mathf.Abs(r - gen.castleOuterRadius) < 2.2f) return false;
+        if (!gen.generateBiomes && gen.phase >= 3 && Mathf.Abs(r - gen.castleOuterRadius) < 2.2f) return false;
         if (IsOnRoad(pos))                  return false;
         if (NearHouse(pos, 2.4f))           return false;
         if (gen.IsInVoidBite(pos))          return false;
@@ -378,7 +392,7 @@ public class VoidMapPropsGPU : MonoBehaviour
 
     bool IsOnRoad(Vector3 pos)
     {
-        if (gen.phase < 1) return false;
+        if (gen.generateBiomes || gen.phase < 1) return false;
         float half = gen.roadWidth * 0.5f + 0.35f;
 
         // Anneau du village
@@ -464,6 +478,7 @@ public class VoidMapPropsGPU : MonoBehaviour
     void SafeRemoveCollider(Component c)
     {
         if (c == null) return;
+        if (c is Collider collider) collider.enabled = false;
         if (Application.isPlaying) Destroy(c);
         else DestroyImmediate(c);
     }
@@ -1507,7 +1522,7 @@ public class VoidMapPropsGPU : MonoBehaviour
         if (giant)
         {
             // Décor de surface sur les gros blocs : quelques arbres + cristaux
-            int trees = 1 + (int)(R01() * 3f);
+            int trees = gen.generateBiomes && gen.ActiveBiome != VoidMapBiome.Forest ? 0 : 1 + (int)(R01() * 3f);
             for (int t = 0; t < trees; t++)
             {
                 float ox = (R01() - 0.5f) * s * 0.6f;
@@ -1528,7 +1543,7 @@ public class VoidMapPropsGPU : MonoBehaviour
                           Quaternion.Euler(8f, R01() * 360f, -8f),
                           R01() < 0.5f ? matCrystalCyan : matCrystalViolet);
         }
-        else if (s > 1.8f)
+        else if (s > 1.8f && (!gen.generateBiomes || gen.ActiveBiome == VoidMapBiome.Forest))
         {
             PrimLocal(PrimitiveType.Cylinder, "IsleTrunk", isle,
                       new Vector3(0f, topY + 0.22f, 0f), new Vector3(0.09f, 0.22f, 0.09f),

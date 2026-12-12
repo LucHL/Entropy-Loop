@@ -11,6 +11,16 @@ public class VoidMapGeneratorGPU : MonoBehaviour
     public int seed = 12345;
     [Range(0, 5)] public int phase = 0;
 
+    [Header("Biomes")]
+    [Tooltip("Generate themed scenery instead of the legacy village and forest.")]
+    public bool generateBiomes = true;
+    [Tooltip("Automatic selects one biome for the entire island from the seed.")]
+    public VoidMapBiome biome = VoidMapBiome.Automatic;
+    [Range(3, 12)] public int biomeStructureCount = 6;
+    public VoidMapBiome ActiveBiome => VoidMapBiomeCatalog.Resolve(biome, seed);
+    public bool IsGenerating => generationCoroutine != null;
+    private Coroutine generationCoroutine;
+
     [Header("Island")]
     public float islandRadius          = 38f;
     public float islandEdgeFalloff     = 10f;
@@ -155,20 +165,36 @@ public class VoidMapGeneratorGPU : MonoBehaviour
     public void SetSeed(int newSeed)
     {
         seed = newSeed;
-        StartCoroutine(GenerateAsync());
+        if (generationCoroutine != null) StopCoroutine(generationCoroutine);
+        generationCoroutine = null;
+        if (Application.isPlaying && isActiveAndEnabled)
+            generationCoroutine = StartCoroutine(GenerateAsync());
+        else Generate();
+    }
+
+    void Start()
+    {
+        // GameLoopManager may already have requested its level seed earlier this frame.
+        if (Application.isPlaying && generateOnPlay && generationCoroutine == null) SetSeed(seed);
     }
 
     public void SetPhase(int newPhase)
     {
-        phase = newPhase;
+        phase = Mathf.Clamp(newPhase, 0, 5);
     }
+
+    // Selection changes apply to the next generation, leaving active combat intact.
+    public void SetBiome(VoidMapBiome selection) { biome = selection; }
 
     System.Collections.IEnumerator GenerateAsync()
     {
+        // Coalesce seed changes issued in the same frame before creating any objects.
+        yield return null;
+        chessTile = 1f;
         rng = new System.Random(seed);
         lastHousePositions.Clear();
         lastRoadBranches.Clear();
-        if (autoClearBeforeGenerate) ClearChildren();
+        if (autoClearBeforeGenerate || generateBiomes) ClearChildren();
         EnsureRoot();
         BuildMaterials();
         ComputeVoidBites();
@@ -182,35 +208,43 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         park.name = "ParkAndArena";
         yield return null;
 
-        if (phase >= 1)
+        if (generateBiomes)
         {
-            var village = BuildVillage();
-            village.name = "Village";
+            BuildBiomeScenery();
             yield return null;
         }
+        else
+        {
+            if (phase >= 1)
+            {
+                var village = BuildVillage();
+                village.name = "Village";
+                yield return null;
+            }
 
-        int forestN = Mathf.Max(0, forestCount - phase * 30);
-        var forest = BuildForest(forestN);
-        forest.name = "Forest";
-        yield return null;
+            int forestN = Mathf.Max(0, forestCount - phase * 30);
+            var forest = BuildForest(forestN);
+            forest.name = "Forest";
+            yield return null;
 
-        if (phase >= 2)
-        {
-            var lake = BuildLake();
-            lake.name = "Lake";
-            yield return null;
-        }
-        if (phase >= 3)
-        {
-            var castle = BuildCastle();
-            castle.name = "Castle";
-            yield return null;
-        }
-        if (phase >= 1)
-        {
-            var roads = BuildRoads();
-            roads.name = "Roads";
-            yield return null;
+            if (phase >= 2)
+            {
+                var lake = BuildLake();
+                lake.name = "Lake";
+                yield return null;
+            }
+            if (phase >= 3)
+            {
+                var castle = BuildCastle();
+                castle.name = "Castle";
+                yield return null;
+            }
+            if (phase >= 1)
+            {
+                var roads = BuildRoads();
+                roads.name = "Roads";
+                yield return null;
+            }
         }
 
         VoidMapPropsGPU props = GetComponent<VoidMapPropsGPU>();
@@ -221,7 +255,7 @@ public class VoidMapGeneratorGPU : MonoBehaviour
 
         var worldDirector = GetComponent<EntropyWorldDirector>();
         if (!worldDirector) worldDirector = gameObject.AddComponent<EntropyWorldDirector>();
-        worldDirector.Generate(this, root);
+        worldDirector.Generate(this, root, !generateBiomes);
         ClearArenaDecorations();
 
         root.transform.position = Vector3.zero;
@@ -241,6 +275,27 @@ public class VoidMapGeneratorGPU : MonoBehaviour
             EnemySpawnAlgo.instance.SpawnEnemies(chessTile);
 
         ApplyVoidAtmosphere();
+        generationCoroutine = null;
+    }
+
+    void OnDestroy()
+    {
+        if (instance == this) instance = null;
+        if (_voidStarTex)
+        {
+            if (Application.isPlaying) Destroy(_voidStarTex); else DestroyImmediate(_voidStarTex);
+        }
+        if (generatedSkybox)
+        {
+            if (RenderSettings.skybox == generatedSkybox) RenderSettings.skybox = originalSkybox;
+            if (Application.isPlaying) Destroy(generatedSkybox); else DestroyImmediate(generatedSkybox);
+        }
+    }
+
+    void OnDisable()
+    {
+        if (generationCoroutine != null) StopCoroutine(generationCoroutine);
+        generationCoroutine = null;
     }
 
     void OnValidate()
@@ -266,10 +321,13 @@ public class VoidMapGeneratorGPU : MonoBehaviour
     [ContextMenu("Generate Now")]
     public void Generate()
     {
+        if (generationCoroutine != null) StopCoroutine(generationCoroutine);
+        generationCoroutine = null;
+        chessTile = 1f;
         rng = new System.Random(seed);
         lastHousePositions.Clear();
         lastRoadBranches.Clear();
-        if (autoClearBeforeGenerate) ClearChildren();
+        if (autoClearBeforeGenerate || generateBiomes) ClearChildren();
         EnsureRoot();
         BuildMaterials();
         ComputeVoidBites();   // avant le mesh : TerrainHeight creuse à ces endroits
@@ -280,31 +338,35 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         GameObject park = BuildParkAndArena();
         park.name = "ParkAndArena";
 
-        // Le village se génère AVANT la forêt pour que les arbres
-        // puissent éviter les maisons (fini les troncs dans les salons)
-        if (phase >= 1)
+        if (generateBiomes) BuildBiomeScenery();
+        else
         {
-            Transform village = BuildVillage();
-            village.name = "Village";
-        }
+            // Le village se génère AVANT la forêt pour que les arbres
+            // puissent éviter les maisons (fini les troncs dans les salons)
+            if (phase >= 1)
+            {
+                Transform village = BuildVillage();
+                village.name = "Village";
+            }
 
-        int forestN = Mathf.Max(0, forestCount - phase * 30);
-        Transform forest = BuildForest(forestN);
-        forest.name = "Forest";
-        if (phase >= 2)
-        {
-            GameObject lake = BuildLake();
-            lake.name = "Lake";
-        }
-        if (phase >= 3)
-        {
-            GameObject castle = BuildCastle();
-            castle.name = "Castle";
-        }
-        if (phase >= 1)
-        {
-            Transform roads = BuildRoads();
-            roads.name = "Roads";
+            int forestN = Mathf.Max(0, forestCount - phase * 30);
+            Transform forest = BuildForest(forestN);
+            forest.name = "Forest";
+            if (phase >= 2)
+            {
+                GameObject lake = BuildLake();
+                lake.name = "Lake";
+            }
+            if (phase >= 3)
+            {
+                GameObject castle = BuildCastle();
+                castle.name = "Castle";
+            }
+            if (phase >= 1)
+            {
+                Transform roads = BuildRoads();
+                roads.name = "Roads";
+            }
         }
 
         // Props décoratifs (buissons, fleurs, sapins, lanternes, ponton…)
@@ -315,7 +377,7 @@ public class VoidMapGeneratorGPU : MonoBehaviour
 
         var worldDirector = GetComponent<EntropyWorldDirector>();
         if (!worldDirector) worldDirector = gameObject.AddComponent<EntropyWorldDirector>();
-        worldDirector.Generate(this, root);
+        worldDirector.Generate(this, root, !generateBiomes);
         ClearArenaDecorations();
 
         root.transform.position = Vector3.zero;
@@ -355,9 +417,8 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         Transform existing = transform.Find("_GEN");
         if (existing != null) { root = existing; return; }
         GameObject go = new GameObject("_GEN");
-        go.transform.SetParent(transform);
-        go.transform.localPosition = Vector3.zero;
-        go.transform.localRotation = Quaternion.identity;
+        go.transform.SetParent(transform, true);
+        go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
         go.transform.localScale    = Vector3.one;
         go.layer = gameObject.layer;
         root = go.transform;
@@ -367,13 +428,18 @@ public class VoidMapGeneratorGPU : MonoBehaviour
     {
         Transform existing = transform.Find("_GEN");
         if (existing == null) return;
+        // Destroy is deferred in Play mode: release the name and hide the old root now.
+        existing.gameObject.SetActive(false);
+        existing.SetParent(null, true);
         if (Application.isPlaying) Destroy(existing.gameObject);
         else DestroyImmediate(existing.gameObject);
+        root = null;
     }
 
     void SafeRemoveCollider(Component c)
     {
         if (c == null) return;
+        if (c is Collider collider) collider.enabled = false;
         if (Application.isPlaying) Destroy(c);
         else DestroyImmediate(c);
     }
@@ -443,6 +509,8 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         ApplyStarfield(matVoidGround, 1.6f);   // sol = espace étoilé violet
         ApplyStarfield(matVoidLeaf,   1.0f);   // canopée corrompue = ciel de nuit
 
+        if (generateBiomes) ApplyBiomeMaterials();
+
         // Corruption globale : tout le décor sombre vers le violet profond du
         // néant (#1f132b) à mesure que la phase avance (fini le pastel/bleu)
         float corr = phase < 2 ? 0f : Mathf.Pow((phase - 1) / 4f, 1.7f);
@@ -467,11 +535,40 @@ public class VoidMapGeneratorGPU : MonoBehaviour
             islandGPUShader = Shader.Find("Void/IslandGPU");
     }
 
+    public T TrackGeneratedAsset<T>(T asset) where T : UnityEngine.Object
+    {
+        var owner = root.GetComponent<VoidMapGeneratedResources>();
+        if (!owner) owner = root.gameObject.AddComponent<VoidMapGeneratedResources>();
+        return owner.Own(asset);
+    }
+
+    void BuildBiomeScenery()
+    {
+        var group = new GameObject("Biome_" + ActiveBiome);
+        group.layer = gameObject.layer;
+        group.transform.SetParent(root, false);
+        group.AddComponent<VoidMapBiomeScenery>().Build(this);
+    }
+
+    void ApplyBiomeMaterials()
+    {
+        var palette = VoidMapBiomeCatalog.Get(ActiveBiome);
+        matGrass.color = palette.ground;
+        matGrassLight.color = palette.groundLight;
+        matDirt.color = palette.soil;
+        matRock.color = palette.rock;
+        matRockDark.color = palette.rockDark;
+        matSand.color = palette.shore;
+        matSandWet.color = Color.Lerp(palette.shore, palette.rockDark, .25f);
+        matUnderRock.color = palette.rockDark;
+    }
+
     // ── Texture procédurale "espace étoilé" partagée par les surfaces du néant.
     // Fond bleu-nuit très sombre + nébuleuse diffuse (Perlin basse fréquence) +
     // petites étoiles ponctuelles (surtout faibles, quelques brillantes). Les
     // étoiles servent aussi de carte d'émission pour qu'elles scintillent.
     private Texture2D _voidStarTex;
+    private Material originalSkybox, generatedSkybox;
     Texture2D GetVoidStarfield()
     {
         if (_voidStarTex != null) return _voidStarTex;
@@ -558,7 +655,7 @@ public class VoidMapGeneratorGPU : MonoBehaviour
 
     Material NewMat(Shader shader, Color color, float alpha, float smooth, bool forceTransparent)
     {
-        Material m = new Material(shader);
+        Material m = TrackGeneratedAsset(new Material(shader));
         Color c = new Color(color.r, color.g, color.b, alpha);
         if (m.HasProperty("_BaseColor"))  m.SetColor("_BaseColor", c);
         if (m.HasProperty("_Color"))      m.SetColor("_Color", c);
@@ -589,11 +686,11 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         float r  = new Vector2(x, z).magnitude;
         float sf = (float)seed;
 
-        float flatZone = parkRadius + 2.5f;
+        float flatZone = Mathf.Max(parkRadius + 2.5f, (4f * chessTile + .5f) * Mathf.Sqrt(2));
         if (r <= flatZone) return 0f;
 
         float edgeStart = islandRadius - islandEdgeFalloff;
-        float edgeMask  = 1f - Mathf.SmoothStep(edgeStart, islandRadius, r);
+        float edgeMask  = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(edgeStart, islandRadius, r));
         float t = Mathf.Clamp01((r - flatZone) / Mathf.Max(0.1f, edgeStart - flatZone));
         float rise = t * t * islandMaxHeight;
 
@@ -606,6 +703,13 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         float noiseSigned = (fbm - 0.5f) * 2f;
         float noiseAmp    = t * islandMaxHeight * 0.45f;
 
+        if (generateBiomes)
+        {
+            // Softer dunes, sharper icy ridges and rougher basalt, with the same flat arena.
+            float roughness = ActiveBiome == VoidMapBiome.Desert ? .45f :
+                ActiveBiome == VoidMapBiome.Snow ? 1.15f : ActiveBiome == VoidMapBiome.Volcanic ? 1.3f : 1f;
+            noiseAmp *= roughness;
+        }
         float h = (rise + noiseSigned * noiseAmp) * edgeMask;
         h = Mathf.Max(0f, h);
 
@@ -662,15 +766,15 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         if (Application.isPlaying) Destroy(visualSource); else DestroyImmediate(visualSource);
         mc.sharedMesh = colliderMesh;
         mr.sharedMaterials = new[] { matGrass, matGrassLight, matDirt, matRock, matRockDark, matSand, matSandWet, matVoidGround };
-        mr.enabled = facetedTerrain || !useGPUIslandVisual || islandGPUShader == null;
+        mr.enabled = generateBiomes || facetedTerrain || !useGPUIslandVisual || islandGPUShader == null;
 
         // Ventre rocheux : transforme la « crêpe » plate en morceau de planète
         if (buildUnderside)
             BuildIslandUnderside(group.transform);
 
-        BuildIslandColorOverlay(group.transform);
+        if (!generateBiomes) BuildIslandColorOverlay(group.transform);
 
-        if (!facetedTerrain && useGPUIslandVisual && islandGPUShader != null)
+        if (!generateBiomes && !facetedTerrain && useGPUIslandVisual && islandGPUShader != null)
         {
             GameObject islandVisualGO = new GameObject("Island_GPU");
             islandVisualGO.transform.SetParent(group.transform);
@@ -679,7 +783,7 @@ public class VoidMapGeneratorGPU : MonoBehaviour
             MeshRenderer mrVis = islandVisualGO.AddComponent<MeshRenderer>();
             Mesh visualMesh    = GenerateIslandMesh(islandVisualResolution);
             mfVis.sharedMesh   = visualMesh;
-            Material matGPU    = new Material(islandGPUShader);
+            Material matGPU    = TrackGeneratedAsset(new Material(islandGPUShader));
             matGPU.SetColor("_BaseColor",         new Color(0.31f, 0.55f, 0.28f));
             matGPU.SetFloat("_IslandRadius",      islandRadius);
             matGPU.SetFloat("_IslandEdgeFalloff", islandEdgeFalloff);
@@ -732,7 +836,7 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         var result=new Mesh { name="Entropy faceted terrain", indexFormat=UnityEngine.Rendering.IndexFormat.UInt32 };
         result.vertices=vertices;result.uv=uv;result.subMeshCount=groups.Length;
         for(int i=0;i<groups.Length;i++)result.SetTriangles(groups[i],i);
-        result.RecalculateNormals();result.RecalculateBounds();return result;
+        result.RecalculateNormals();result.RecalculateBounds();return TrackGeneratedAsset(result);
     }
 
     void BuildIslandColorOverlay(Transform parent)
@@ -917,7 +1021,7 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         mesh.triangles = tris;
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
-        return mesh;
+        return TrackGeneratedAsset(mesh);
     }
 
     // ──────────────────────────────────────────────────────────────────
@@ -1026,23 +1130,18 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         for (int yy = 0; yy < tiles; yy++)
         for (int xx = 0; xx < tiles; xx++)
         {
-            int   variant   = (xx * 3 + yy * 7 + seed) % 3;
-            float jitterX   = ((xx * 17 + yy * 11 + seed) % 100 / 100f - 0.5f) * chessTile * 0.08f;
-            float jitterZ   = ((xx * 13 + yy * 19 + seed) % 100 / 100f - 0.5f) * chessTile * 0.08f;
-            float sizeJit   = 1f - ((xx * 7  + yy * 5  + seed) % 100 / 100f) * 0.12f;
-            float rotJit    = ((xx * 11 + yy * 13 + seed) % 100 / 100f - 0.5f) * 8f;
-            float heightJit = ((xx * 5  + yy * 17 + seed) % 100 / 100f) * 0.015f;
+            int   variant   = (int)(unchecked((uint)(xx * 3 + yy * 7 + seed)) % 3u);
 
             GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Cube);
             quad.name = "Tile_" + xx + "_" + yy;
             quad.tag  = "Tile";
             quad.transform.SetParent(group.transform);
             quad.layer = gameObject.layer;
-            quad.transform.localScale    = new Vector3(chessTile * sizeJit - 0.04f, 0.06f + heightJit, chessTile * sizeJit - 0.04f);
-            quad.transform.localPosition = new Vector3(start + xx * chessTile + jitterX,
-                                                       cy + arenaRaise + 0.07f + heightJit,
-                                                       start + yy * chessTile + jitterZ);
-            quad.transform.localRotation = Quaternion.Euler(0f, rotJit, 0f);
+            quad.transform.localScale    = new Vector3(chessTile - 0.04f, 0.06f, chessTile - 0.04f);
+            quad.transform.localPosition = new Vector3(start + xx * chessTile,
+                                                       cy + arenaRaise + 0.07f,
+                                                       start + yy * chessTile);
+            quad.transform.localRotation = Quaternion.identity;
             quad.GetComponent<MeshRenderer>().sharedMaterial = stoneVariants[variant];
             if (quad.GetComponent<GridCell>() == null)
                 quad.AddComponent<GridCell>();
@@ -1225,7 +1324,7 @@ public class VoidMapGeneratorGPU : MonoBehaviour
 
     public bool IsInsideLake(Vector3 pos)
     {
-        if (phase < 2) return false;
+        if (generateBiomes || phase < 2) return false;
         Vector2 p = new Vector2(pos.x, pos.z) - lakeOffset;
         return p.magnitude <= lakeRadius + 1f;
     }
@@ -1306,6 +1405,24 @@ public class VoidMapGeneratorGPU : MonoBehaviour
     // planète se désagrège (phase 2 → 5)
     void ApplyVoidAtmosphere()
     {
+        if (generatedSkybox)
+        {
+            if (RenderSettings.skybox == generatedSkybox) RenderSettings.skybox = originalSkybox;
+            if (Application.isPlaying) Destroy(generatedSkybox); else DestroyImmediate(generatedSkybox);
+            generatedSkybox = null;
+        }
+        if (generateBiomes)
+        {
+            var palette = VoidMapBiomeCatalog.Get(ActiveBiome);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogColor = palette.fog;
+            RenderSettings.fogDensity = ActiveBiome == VoidMapBiome.Volcanic ? .010f : .005f;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = Color.Lerp(Color.white, palette.fog, .35f) * .8f;
+            RenderSettings.ambientEquatorColor = palette.fog * .6f;
+            RenderSettings.ambientGroundColor = palette.rockDark * .5f;
+        }
         if (phase < 2) return;
         float t = Mathf.InverseLerp(2f, 5f, phase);
         RenderSettings.fog        = true;
@@ -1322,7 +1439,9 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         Shader skyProc = Shader.Find("Skybox/Procedural");
         if (skyProc != null)
         {
+            originalSkybox = RenderSettings.skybox;
             Material sky = new Material(skyProc);
+            generatedSkybox = sky;
             sky.SetFloat("_SunSize", 0f);
             sky.SetFloat("_SunSizeConvergence", 1f);
             sky.SetFloat("_AtmosphereThickness", 0.35f);

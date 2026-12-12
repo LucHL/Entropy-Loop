@@ -26,9 +26,15 @@ public sealed class EntropyWorldDirector : MonoBehaviour
     Mesh crystalMesh;
     readonly List<Transform> ornaments = new List<Transform>();
     ParticleSystem rain;
-    public void Generate(VoidMapGeneratorGPU map, Transform parent)
+    VoidMapBiome weatherBiome;
+    bool biomeWeather;
+    float weatherRate = 400;
+    Material weatherMaterial;
+    public void Generate(VoidMapGeneratorGPU map, Transform parent, bool includeStructures = true)
     {
         StopAllCoroutines(); RestoreAtmosphere(); elapsed = 0; collapsing = false; ornaments.Clear(); generated = parent;
+        weatherBiome = map.ActiveBiome;
+        biomeWeather = map.generateBiomes;
         var source = configurationJson ? configurationJson : Resources.Load<TextAsset>("World/entropy-world");
         if (source) { try { configuration = JsonUtility.FromJson<WorldConfig>(source.text) ?? new WorldConfig(); } catch (Exception e) { Debug.LogWarning("World JSON: " + e.Message); } }
         if (configuration.structures == null) configuration.structures = new Decoration[0];
@@ -42,7 +48,8 @@ public sealed class EntropyWorldDirector : MonoBehaviour
         var group = new GameObject("Entropy structures").transform; group.SetParent(parent, false);
         var rng = new System.Random(map.seed ^ 7381);
         var occupied = new List<Vector3>(map.lastHousePositions);
-        foreach (var item in configuration.structures)
+        // Biome scenery already owns the landmarks; keep the atmosphere and collapse effects.
+        foreach (var item in includeStructures ? configuration.structures : new Decoration[0])
         {
             if (item == null) continue;
             float inner = Mathf.Max(map.chessboardSize * map.chessTile + 5, item.minRadius);
@@ -80,7 +87,24 @@ public sealed class EntropyWorldDirector : MonoBehaviour
         go.transform.localRotation = Quaternion.Euler(90,0,0);
         var shape = rain.shape; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = new Vector3(60,60,1);
         var emission = rain.emission; emission.rateOverTime = 0;
-        rain.GetComponent<ParticleSystemRenderer>().sharedMaterial = crystal;
+        weatherRate = 400;
+        if (biomeWeather)
+        {
+            bool snow = weatherBiome == VoidMapBiome.Snow;
+            bool dust = weatherBiome == VoidMapBiome.Desert;
+            bool ashWeather = weatherBiome == VoidMapBiome.Volcanic;
+            Color tint = snow ? new Color(.90f,.96f,1f) : dust ? new Color(.72f,.55f,.34f) :
+                ashWeather ? new Color(.48f,.42f,.40f) : new Color(.55f,.68f,.75f);
+            main.startSpeed = snow ? 1.8f : dust ? 4f : ashWeather ? 2.5f : 16f;
+            main.startSize = snow ? .12f : dust ? .07f : ashWeather ? .08f : .055f;
+            main.startLifetime = snow || ashWeather ? 12f : dust ? 6f : 2f;
+            main.startColor = tint;
+            weatherRate = snow ? 70 : dust ? 35 : ashWeather ? 45 : 400;
+            if (weatherMaterial) Destroy(weatherMaterial);
+            weatherMaterial = MaterialFor(tint);
+            rain.GetComponent<ParticleSystemRenderer>().sharedMaterial = weatherMaterial;
+        }
+        else rain.GetComponent<ParticleSystemRenderer>().sharedMaterial = crystal;
         rain.Play();
     }
     void Update()
@@ -94,7 +118,7 @@ public sealed class EntropyWorldDirector : MonoBehaviour
         RenderSettings.ambientLight = Color.Lerp(initialAmbient,new Color(.16f,.06f,.25f),chaos*.65f);
         RenderSettings.fogColor = Color.Lerp(initialFogColor,new Color(.12f,.035f,.19f),chaos);
         RenderSettings.fogDensity = initialFog + wet*.006f + chaos*.008f;
-        if (rain) { var emission = rain.emission; emission.rateOverTime = wet*400; }
+        if (rain) { var emission = rain.emission; emission.rateOverTime = wet*weatherRate; }
         foreach (var ornament in ornaments) if (ornament) ornament.localRotation *= Quaternion.Euler(0,chaos*Time.deltaTime*8,0);
     }
     [ContextMenu("Play final black hole (Play mode)")]
@@ -252,5 +276,5 @@ public sealed class EntropyWorldDirector : MonoBehaviour
     { var go=GameObject.CreatePrimitive(type); go.transform.SetParent(parent,false); go.transform.localPosition=pos; go.transform.localScale=scale; go.GetComponent<Renderer>().sharedMaterial=material; var c=go.GetComponent<Collider>(); c.enabled=false; if(Application.isPlaying) Destroy(c); else DestroyImmediate(c); return go.transform; }
     Material MaterialFor(Color color) { var shader=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline ? Shader.Find("Universal Render Pipeline/Lit") : Shader.Find("Standard"); if(!shader) shader=Shader.Find("Standard"); return new Material(shader){color=color}; }
     void RestoreAtmosphere() { if(!captured)return; RenderSettings.ambientLight=initialAmbient; RenderSettings.fogColor=initialFogColor; RenderSettings.fogDensity=initialFog; if(sun){sun.intensity=initialIntensity;sun.transform.rotation=initialRotation;} captured=false; }
-    void OnDestroy() { RestoreAtmosphere(); if(crystalMesh) Destroy(crystalMesh); foreach(var material in new[]{stone,crystal,darkness,ash,gold}) if(material) Destroy(material); }
+    void OnDestroy() { RestoreAtmosphere(); if(crystalMesh) Destroy(crystalMesh); foreach(var material in new[]{stone,crystal,darkness,ash,gold,weatherMaterial}) if(material) Destroy(material); }
 }
