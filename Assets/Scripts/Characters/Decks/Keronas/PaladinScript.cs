@@ -1,11 +1,12 @@
 using UnityEngine;
 
-public class Paladin : Units
+public class Paladin : Knight
 {
     public override UnitsClass unitsClass => UnitsClass.Tank;
 
     [SerializeField] private float protectionCooldown = 12f;
     [SerializeField] private int protectionHits = 4;
+    private float passifTimer = 0f;
 
     protected override void Start()
     {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class Keronas : Units
+public class Keronas : Knight
 {
     public override UnitsClass unitsClass => UnitsClass.Dps;
 

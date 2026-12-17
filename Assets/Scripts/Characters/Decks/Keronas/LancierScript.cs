@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Lancier : Units
+public class Lancier : Knight
 {
     public override UnitsClass unitsClass => UnitsClass.Support;
 

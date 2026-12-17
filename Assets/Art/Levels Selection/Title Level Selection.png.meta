@@ -1,0 +1,360 @@
+fileFormatVersion: 2
+guid: 2d6b70b46fd3a70799703bd6e848164d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Title
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 498
+        width: 1263
+        height: 224
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a523d850b77e8f3af89f8544fa868741
+      internalID: -1878819651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Title bottom
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 24
+        width: 1139
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8979b087dd46cac16847dbf9eca47584
+      internalID: 1416719541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 176d0343696b76b968d7fac9289fcb7b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":30.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Title: -1878819651
+      Title Level Selection_10: 747023149
+      Title Level Selection_100: 390552815
+      Title Level Selection_101: 97300579
+      Title Level Selection_102: -1134552794
+      Title Level Selection_103: -430616975
+      Title Level Selection_104: -2090799071
+      Title Level Selection_105: 166721622
+      Title Level Selection_106: 1255076948
+      Title Level Selection_107: -1136597373
+      Title Level Selection_108: -1861396087
+      Title Level Selection_109: -330132860
+      Title Level Selection_11: 200215591
+      Title Level Selection_110: -223187333
+      Title Level Selection_111: -1034041185
+      Title Level Selection_112: 294109218
+      Title Level Selection_113: -262807957
+      Title Level Selection_114: -1104653600
+      Title Level Selection_115: 1803364901
+      Title Level Selection_116: -537009743
+      Title Level Selection_117: -91274679
+      Title Level Selection_118: 1432344414
+      Title Level Selection_119: -1060769741
+      Title Level Selection_12: 535166615
+      Title Level Selection_120: -358553216
+      Title Level Selection_121: 348189222
+      Title Level Selection_122: 346633867
+      Title Level Selection_123: -1836050129
+      Title Level Selection_124: 1645546794
+      Title Level Selection_125: -1961948999
+      Title Level Selection_126: -408047026
+      Title Level Selection_127: 1240164320
+      Title Level Selection_128: -446471618
+      Title Level Selection_129: -84024709
+      Title Level Selection_13: 559925617
+      Title Level Selection_130: 1918425243
+      Title Level Selection_131: -1370597707
+      Title Level Selection_132: 1872117004
+      Title Level Selection_133: 279724938
+      Title Level Selection_134: -2065374209
+      Title Level Selection_135: -1778011721
+      Title Level Selection_136: 255490890
+      Title Level Selection_137: 1127112039
+      Title Level Selection_138: 1664755366
+      Title Level Selection_139: -1947458810
+      Title Level Selection_14: 961362724
+      Title Level Selection_140: 1452682333
+      Title Level Selection_141: -708725039
+      Title Level Selection_142: 2122376408
+      Title Level Selection_143: 1892535945
+      Title Level Selection_144: -704094405
+      Title Level Selection_145: -821689560
+      Title Level Selection_146: 1567659258
+      Title Level Selection_147: 822792279
+      Title Level Selection_148: -616625788
+      Title Level Selection_149: -1189555493
+      Title Level Selection_15: -1075275603
+      Title Level Selection_150: 320418225
+      Title Level Selection_151: -94018937
+      Title Level Selection_152: -1209678703
+      Title Level Selection_153: -72921637
+      Title Level Selection_154: -1102593627
+      Title Level Selection_155: 606515590
+      Title Level Selection_156: 165066256
+      Title Level Selection_157: -2116182041
+      Title Level Selection_158: 1298269742
+      Title Level Selection_159: -295111566
+      Title Level Selection_16: 1140662713
+      Title Level Selection_160: 1686517438
+      Title Level Selection_161: 963065463
+      Title Level Selection_162: 1782850046
+      Title Level Selection_163: 214877352
+      Title Level Selection_164: -1871254832
+      Title Level Selection_165: -361399307
+      Title Level Selection_166: -156321090
+      Title Level Selection_167: -1094094440
+      Title Level Selection_168: -777663669
+      Title Level Selection_169: 334515780
+      Title Level Selection_17: 548308676
+      Title Level Selection_170: 1495644966
+      Title Level Selection_171: 1039525181
+      Title Level Selection_172: 871147531
+      Title Level Selection_173: 866983656
+      Title Level Selection_174: 1960115708
+      Title Level Selection_175: 259101622
+      Title Level Selection_176: 1542849762
+      Title Level Selection_177: -829553146
+      Title Level Selection_178: 1018242970
+      Title Level Selection_179: -364942765
+      Title Level Selection_18: -976973773
+      Title Level Selection_180: 1194906115
+      Title Level Selection_181: -1752596936
+      Title Level Selection_182: -687165193
+      Title Level Selection_183: 1665837346
+      Title Level Selection_184: 937090171
+      Title Level Selection_185: -21211522
+      Title Level Selection_186: -1894277035
+      Title Level Selection_187: 659649570
+      Title Level Selection_188: -693775943
+      Title Level Selection_189: -1757201694
+      Title Level Selection_19: -238911904
+      Title Level Selection_190: -788107990
+      Title Level Selection_191: -1244971783
+      Title Level Selection_192: -540157243
+      Title Level Selection_193: 1143684433
+      Title Level Selection_194: 136188328
+      Title Level Selection_195: -906917462
+      Title Level Selection_196: 1195909057
+      Title Level Selection_2: -41153286
+      Title Level Selection_20: -758939795
+      Title Level Selection_21: -112050840
+      Title Level Selection_22: -364982286
+      Title Level Selection_23: 32712580
+      Title Level Selection_24: 184013537
+      Title Level Selection_25: 977739201
+      Title Level Selection_26: -1191782033
+      Title Level Selection_27: -238774301
+      Title Level Selection_28: -386760766
+      Title Level Selection_29: -890689196
+      Title Level Selection_3: -325132118
+      Title Level Selection_30: 665680904
+      Title Level Selection_31: 1749668498
+      Title Level Selection_32: 44147258
+      Title Level Selection_33: 29333332
+      Title Level Selection_34: -459312089
+      Title Level Selection_35: -8432936
+      Title Level Selection_36: -1820406811
+      Title Level Selection_37: 449498781
+      Title Level Selection_38: -699706275
+      Title Level Selection_39: -243843033
+      Title Level Selection_4: 122248727
+      Title Level Selection_40: -1060973151
+      Title Level Selection_41: -1020328860
+      Title Level Selection_42: -613818387
+      Title Level Selection_43: 1081262999
+      Title Level Selection_44: 418488837
+      Title Level Selection_45: -1205515786
+      Title Level Selection_46: -2054224229
+      Title Level Selection_47: -1006870459
+      Title Level Selection_48: 1539143346
+      Title Level Selection_49: -1277236817
+      Title Level Selection_5: -677931467
+      Title Level Selection_50: 1818712747
+      Title Level Selection_51: 639781612
+      Title Level Selection_52: -687087622
+      Title Level Selection_53: 1740008858
+      Title Level Selection_54: 1822845756
+      Title Level Selection_55: -291159839
+      Title Level Selection_56: 321686369
+      Title Level Selection_57: 167670671
+      Title Level Selection_58: -1391934721
+      Title Level Selection_59: 1074233169
+      Title Level Selection_6: 1485644809
+      Title Level Selection_60: 589927950
+      Title Level Selection_61: 519098013
+      Title Level Selection_62: 822801090
+      Title Level Selection_63: 253716384
+      Title Level Selection_64: 1948096815
+      Title Level Selection_65: -1589929375
+      Title Level Selection_66: 289621313
+      Title Level Selection_67: -2136733019
+      Title Level Selection_68: 1567682593
+      Title Level Selection_69: -524398388
+      Title Level Selection_7: -1859637148
+      Title Level Selection_70: 545901508
+      Title Level Selection_71: -390015194
+      Title Level Selection_72: 761705793
+      Title Level Selection_73: -1766980284
+      Title Level Selection_74: -1739793536
+      Title Level Selection_75: -905764260
+      Title Level Selection_76: 2005677737
+      Title Level Selection_77: -1845153705
+      Title Level Selection_78: -1424726649
+      Title Level Selection_79: 391246655
+      Title Level Selection_8: -1990955296
+      Title Level Selection_80: 1731554705
+      Title Level Selection_81: 10450974
+      Title Level Selection_82: 1245229197
+      Title Level Selection_83: -257099785
+      Title Level Selection_84: -1553704742
+      Title Level Selection_85: -1386328264
+      Title Level Selection_86: 183997715
+      Title Level Selection_87: 1003624029
+      Title Level Selection_88: 343430642
+      Title Level Selection_89: -1101310025
+      Title Level Selection_9: -3606593
+      Title Level Selection_90: -341855947
+      Title Level Selection_91: -63415504
+      Title Level Selection_92: -223029533
+      Title Level Selection_93: -788622422
+      Title Level Selection_94: -1259087218
+      Title Level Selection_95: -1256074181
+      Title Level Selection_96: 160491723
+      Title Level Selection_97: -1299821426
+      Title Level Selection_98: 1214437758
+      Title Level Selection_99: -1940110021
+      Title bottom: 1416719541
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

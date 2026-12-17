@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Cavalier : Units
+public class Cavalier : Knight
 {
     public override UnitsClass unitsClass => UnitsClass.Dps;
 
