@@ -1,8 +1,7 @@
 using System.Collections.Generic;
-using UnityEngine;
 using System.Linq;
 using Unity.VisualScripting;
-using UnityEngine.Tilemaps;
+using UnityEngine;
 
 public enum Strategy {
     SmallUnits, // plein de petites units
@@ -15,13 +14,22 @@ public enum Strategy {
 
 public class EnemySpawnAlgo : MonoBehaviour
 {
+    private struct SpawnCandidate
+    {
+        public GameObject prefab;
+        public int manaCost;
+        public UnitsClass unitsClass;
+    }
+
     public static EnemySpawnAlgo instance;
 
     public int manaMax = 10;
     public int currentMana;
     public Strategy currentStrategy;
 
-    private HashSet<string> occupiedGridPositions = new();
+    [SerializeField] private string decksResourceFolder = "Decks";
+
+    private readonly HashSet<string> occupiedGridPositions = new();
     private float _tileSize;
     private int maxEntity = 10;
 
@@ -33,12 +41,11 @@ public class EnemySpawnAlgo : MonoBehaviour
     public void SpawnEnemies(float tileSize)
     {
         BugTracker.Info("[EnemySpawnAlgo] Start algo spawn enemy.");
-        List<GameObject> allEntities = new();
+        occupiedGridPositions.Clear();
 
-        allEntities.Add(Resources.Load<GameObject>("CrocodilePrefab"));
-        allEntities.Add(Resources.Load<GameObject>("TigerPrefab"));
-        allEntities.Add(Resources.Load<GameObject>("Enemy_tmp"));
-        
+        string selectedDeckName = GetSelectedDeckName();
+        List<SpawnCandidate> candidates = LoadCandidatesFromDeck(selectedDeckName);
+
         currentStrategy = GameManager.instance.currentStrategy;
         manaMax = GameManager.instance.currentManaCost;
 
@@ -47,43 +54,129 @@ public class EnemySpawnAlgo : MonoBehaviour
         int safetyExit = 0;
         currentMana = manaMax;
 
-        BugTracker.Info("[EnemySpawnAlgo] current algo strategy: '"+currentStrategy+"'.");
-        BugTracker.Info("[EnemySpawnAlgo] max mana: "+manaMax+".");
+        BugTracker.Info("[EnemySpawnAlgo] Selected deck: '" + selectedDeckName + "'.");
+        BugTracker.Info("[EnemySpawnAlgo] current algo strategy: '" + currentStrategy + "'.");
+        BugTracker.Info("[EnemySpawnAlgo] max mana: " + manaMax + ".");
 
-        List<GameObject> filtered = FilteredByStrategy(allEntities, currentStrategy);
-        List<GameObject> affordableUnits = new();
+        List<SpawnCandidate> filtered = FilteredByStrategy(candidates, currentStrategy);
+        if (filtered.Count == 0) {
+            filtered = candidates;
+        }
 
-        while (currentMana > 0 && safetyExit < 100 && nbrEntities <= maxEntity) {
+        List<SpawnCandidate> affordableUnits = new();
+
+        while (currentMana > 0 && safetyExit < 100 && nbrEntities <= maxEntity && filtered.Count > 0) {
             safetyExit++;
 
-            GameObject entity = filtered[Random.Range(0, filtered.Count)];
-            if (currentMana - entity.GetComponent<Units>().manaCost >= 0) {
-                currentMana -= entity.GetComponent<Units>().manaCost;
-                affordableUnits.Add(entity);
+            SpawnCandidate candidate = filtered[Random.Range(0, filtered.Count)];
+            if (candidate.prefab == null)
+                continue;
+
+            if (currentMana - candidate.manaCost >= 0) {
+                currentMana -= candidate.manaCost;
+                affordableUnits.Add(candidate);
                 nbrEntities++;
-                BugTracker.Info("[EnemySpawnAlgo] Entity '"+entity.name+"' add to the spawn list.");
+                BugTracker.Info("[EnemySpawnAlgo] Entity '" + candidate.prefab.name + "' (cost " + candidate.manaCost + ") add to the spawn list.");
             }
         }
+
         IntiateEntity(affordableUnits);
     }
 
-    private void IntiateEntity(List<GameObject> entities)
+    private string GetSelectedDeckName()
     {
-        if (entities.IsUnityNull()) {
-            BugTracker.Error("[EnemySpawnAlgo] List of entities is null, failed to spawn entities.");
-            return;
+        if (GameManager.instance != null && !string.IsNullOrWhiteSpace(GameManager.instance.currentEnemyDeck)) {
+            return GameManager.instance.currentEnemyDeck.Trim();
         }
 
-        foreach (GameObject e in entities) {
-            Vector2 vector2 = GetStrategicTilePosition(e.GetComponent<Units>().unitsClass);
+        if (GameManager.instance != null &&
+            GameManager.instance.spawnAlgoData != null &&
+            GameManager.instance.spawnAlgoData.deck != null &&
+            GameManager.instance.spawnAlgoData.deck.Length > 0 &&
+            !string.IsNullOrWhiteSpace(GameManager.instance.spawnAlgoData.deck[0])) {
+            return GameManager.instance.spawnAlgoData.deck[0].Trim();
+        }
 
-            if (vector2 == new Vector2(-1f, -1f)) {
-                BugTracker.Error("'" + e.name + "' vector2 is -1f, failed to instantiate units.");
+        return "";
+    }
+
+    private List<SpawnCandidate> LoadCandidatesFromDeck(string deckName)
+    {
+        List<SpawnCandidate> result = new();
+
+        if (string.IsNullOrWhiteSpace(deckName)) {
+            BugTracker.Warning("[EnemySpawnAlgo] Deck name is empty.");
+            return result;
+        }
+
+        DeckData deckAsset = LoadDeckAsset(deckName);
+        if (deckAsset == null) {
+            BugTracker.Warning("[EnemySpawnAlgo] DeckData '" + deckName + "' not found in Resources/" + decksResourceFolder);
+            return result;
+        }
+
+        if (deckAsset.cards == null || deckAsset.cards.Count == 0) {
+            BugTracker.Warning("[EnemySpawnAlgo] DeckData '" + deckName + "' has no cards.");
+            return result;
+        }
+
+        foreach (CardData card in deckAsset.cards) {
+            if (card == null || card.unitPrefab == null)
+                continue;
+
+            Units unitComp = card.unitPrefab.GetComponentInChildren<Units>();
+            if (unitComp == null) {
+                BugTracker.Warning("[EnemySpawnAlgo] Card '" + card.cardName + "' has no Units component on '" + card.unitPrefab.name + "'.");
                 continue;
             }
 
-            GameObject entityInstance = Instantiate(e, new Vector3(vector2.x, 2f, vector2.y), Quaternion.identity);
+            result.Add(new SpawnCandidate {
+                prefab = card.unitPrefab,
+                manaCost = card.manaCost,
+                unitsClass = unitComp.unitsClass
+            });
+        }
+
+        return result;
+    }
+
+    private DeckData LoadDeckAsset(string deckName)
+    {
+        DeckData asset = Resources.Load<DeckData>($"{decksResourceFolder}/{deckName}");
+        if (asset != null)
+            return asset;
+
+        return null;
+    }
+
+    private void IntiateEntity(List<SpawnCandidate> entities)
+    {
+        if (entities == null || entities.Count == 0) {
+            BugTracker.Error("[EnemySpawnAlgo] List of entities is null or empty, failed to spawn entities.");
+            return;
+        }
+
+        foreach (SpawnCandidate entry in entities) {
+            if (entry.prefab == null)
+                continue;
+
+            Vector2 vector2 = GetStrategicTilePosition(entry.unitsClass);
+
+            if (vector2 == new Vector2(-1f, -1f)) {
+                BugTracker.Error("'" + entry.prefab.name + "' vector2 is -1f, failed to instantiate units.");
+                continue;
+            }
+
+            GameObject entityInstance = Instantiate(entry.prefab, new Vector3(vector2.x, 2f, vector2.y), Quaternion.identity);
             entityInstance.transform.Rotate(0, 180, 0);
+
+            Units spawnedUnit = entityInstance.GetComponentInChildren<Units>();
+            if (spawnedUnit != null) {
+                spawnedUnit.manaCost = entry.manaCost;
+            }
+
+            entityInstance.GetComponentInChildren<EntityTeam>().ChangeTeam(UnitsTeam.Enemy);
+
             GameLoopManager.instance.RegisterUnit(entityInstance, false);
 
             BugTracker.Info("'" + entityInstance.name + "' spawn.");
@@ -93,7 +186,7 @@ public class EnemySpawnAlgo : MonoBehaviour
     private Vector2 GetStrategicTilePosition(UnitsClass unitClass)
     {
         GameObject[] tiles = GameObject.FindGameObjectsWithTag("Tile");
-        
+
         int maxX = int.MinValue;
         int maxY = int.MinValue;
 
@@ -109,9 +202,7 @@ public class EnemySpawnAlgo : MonoBehaviour
         }
 
         int halfBoard = maxY / 2;
-
         int enemyZoneHeight = halfBoard + 1;
-
         float slice = (float)enemyZoneHeight / 4f;
 
         int RearY = 0;
@@ -169,35 +260,34 @@ public class EnemySpawnAlgo : MonoBehaviour
         return new Vector2(-1f, -1f);
     }
 
-
-    private List<GameObject> FilteredByStrategy(List<GameObject> allEntity, Strategy strategy)
+    private List<SpawnCandidate> FilteredByStrategy(List<SpawnCandidate> allEntity, Strategy strategy)
     {
         switch (strategy) {
             case Strategy.SmallUnits:
-                return allEntity.OrderBy(go => go.GetComponent<Units>().manaCost <= 3).ToList();
+                return allEntity.OrderByDescending(c => c.manaCost <= 3).ToList();
 
             case Strategy.BigUnits:
-                return allEntity.OrderBy(go => go.GetComponent<Units>().manaCost >= 5).ToList();
+                return allEntity.OrderByDescending(c => c.manaCost >= 5).ToList();
 
             // case Strategy.Boss:
             //     return allEntity;
 
             case Strategy.Aggressive:
-                return allEntity.Where(go => 
-                    go.GetComponent<Units>().unitsClass == UnitsClass.Dps || 
-                    go.GetComponent<Units>().unitsClass == UnitsClass.Assassin || 
-                    go.GetComponent<Units>().unitsClass == UnitsClass.Buffer).ToList();
+                return allEntity.Where(c =>
+                    c.unitsClass == UnitsClass.Dps ||
+                    c.unitsClass == UnitsClass.Assassin ||
+                    c.unitsClass == UnitsClass.Buffer).ToList();
 
             case Strategy.Turtle:
-                return allEntity.Where(go => 
-                    go.GetComponent<Units>().unitsClass == UnitsClass.Tank || 
-                    go.GetComponent<Units>().unitsClass == UnitsClass.Healer || 
-                    go.GetComponent<Units>().unitsClass == UnitsClass.Buffer).ToList();
+                return allEntity.Where(c =>
+                    c.unitsClass == UnitsClass.Tank ||
+                    c.unitsClass == UnitsClass.Healer ||
+                    c.unitsClass == UnitsClass.Buffer).ToList();
 
             case Strategy.Ranged:
-                return allEntity.Where(go => 
-                    go.GetComponent<Units>().unitsClass == UnitsClass.Mage || 
-                    go.GetComponent<Units>().unitsClass == UnitsClass.Archer).ToList();
+                return allEntity.Where(c =>
+                    c.unitsClass == UnitsClass.Mage ||
+                    c.unitsClass == UnitsClass.Archer).ToList();
 
             default:
                 return allEntity;

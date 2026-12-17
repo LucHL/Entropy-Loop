@@ -12,7 +12,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [0],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [3],
             "difficulty": "easy"
         }
@@ -29,7 +29,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [0],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [3],
             "difficulty": "easy"
         }
@@ -46,7 +46,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [1],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [6],
             "difficulty": "easy"
         }
@@ -63,7 +63,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["DwarfDeck"],
             "manaCost": [9],
             "difficulty": "medium"
         }
@@ -80,7 +80,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3, 3],
-            "deck": ["", ""],
+            "deck": ["NatureDeck", "NatureDeck"],
             "manaCost": [12, 12],
             "difficulty": "medium"
         }
@@ -97,7 +97,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [12],
             "difficulty": "hard"
         }
@@ -114,7 +114,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [21],
             "difficulty": "hard"
         }
@@ -131,7 +131,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -148,7 +148,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -165,7 +165,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -182,7 +182,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -199,7 +199,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -216,7 +216,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -233,7 +233,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -250,7 +250,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -267,7 +267,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -284,7 +284,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -301,7 +301,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -318,7 +318,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -335,7 +335,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -352,7 +352,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }

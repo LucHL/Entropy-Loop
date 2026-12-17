@@ -25,10 +25,10 @@ public class King : Dwarf
     [SerializeField] private float magePassiveAttackRate = 0.5f;
 
     [SerializeField] private float berserkerCapacityMultiplier = 2f;
-    [SerializeField] private float mageCapacityDamage = 3f;
-    [SerializeField] private float mageCapacityDefense = 3f;
-    [SerializeField] private float mageCapacityAttackRate = 1.5f;
-    [SerializeField] private float guardCapacityShield = 15f;
+    // [SerializeField] private float mageCapacityDamage = 3f;
+    // [SerializeField] private float mageCapacityDefense = 3f;
+    // [SerializeField] private float mageCapacityAttackRate = 1.5f;
+    // [SerializeField] private float guardCapacityShield = 15f;
 
     private readonly List<AppliedKingBuff> activeKingBuffs = new List<AppliedKingBuff>();
     private bool isKingAuraActive = false;
