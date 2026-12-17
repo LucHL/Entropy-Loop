@@ -118,6 +118,7 @@ MonoBehaviour:
   isGameRunning: 0
   protectionCooldown: 12
   protectionHits: 4
+  defaultInspectionCard: {fileID: 11400000, guid: db1f706fb2249ff4097177ce349ce745, type: 2}
 --- !u!195 &6895135250863905532
 NavMeshAgent:
   m_ObjectHideFlags: 0

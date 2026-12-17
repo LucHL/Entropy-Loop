@@ -128,6 +128,7 @@ MonoBehaviour:
   mageCapacityDefense: 3
   mageCapacityAttackRate: 1.5
   guardCapacityShield: 15
+  defaultInspectionCard: {fileID: 11400000, guid: 09df8f996a40292f6afa25d7e993f054, type: 2}
 --- !u!195 &6895135250863905532
 NavMeshAgent:
   m_ObjectHideFlags: 0
