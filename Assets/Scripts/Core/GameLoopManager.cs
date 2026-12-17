@@ -21,6 +21,9 @@ public class GameLoopManager : MonoBehaviour
     [SerializeField] Sprite settingsCloseIcon;
     private Button settingsCloseButton;
 
+    [Header("Deck & Mana manager")]
+    [SerializeField] TextMeshProUGUI currentLevelInfo;
+
     public bool isGameRunning = false;
     public List<GameObject> playerUnits = new();
     private List<GameObject> enemyUnits = new();
@@ -50,6 +53,8 @@ public class GameLoopManager : MonoBehaviour
         //     VoidMapGeneratorGPU.instance.SetPhase(3);
         //     BugTracker.Info("[GameLoopManager] Generation MAP Phase set to: '3'");
         // }
+
+        currentLevelInfo.text = "Niveau " + currentLevel;
 
         VoidMapGeneratorGPU.instance.SetSeed(VoidMapGeneratorGPU.instance.seed + GameManager.instance.currentLevelData.currentlevel);
 

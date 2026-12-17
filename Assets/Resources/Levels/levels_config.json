@@ -334,9 +334,9 @@
             "levelZone": "marais"
         },
         "spawnAlgo": {
-            "spawnStartegy": [3],
-            "deck": ["NatureDeck"],
-            "manaCost": [24],
+            "spawnStartegy": [2],
+            "deck": ["BossDeck"],
+            "manaCost": [20],
             "difficulty": "hard"
         }
     },

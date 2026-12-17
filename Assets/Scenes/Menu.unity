@@ -1387,6 +1387,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d74d7baec1a662fb59786b1fbf94483b, type: 3}
+--- !u!1 &1132116394 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7620066556336847103, guid: d74d7baec1a662fb59786b1fbf94483b, type: 3}
+  m_PrefabInstance: {fileID: 1132116393}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1132116395 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8257844747077514534, guid: d74d7baec1a662fb59786b1fbf94483b, type: 3}
+  m_PrefabInstance: {fileID: 1132116393}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!114 &1132116396 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8492721299574824067, guid: d74d7baec1a662fb59786b1fbf94483b, type: 3}
@@ -1409,6 +1425,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1132116398 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7248561530262193257, guid: d74d7baec1a662fb59786b1fbf94483b, type: 3}
+  m_PrefabInstance: {fileID: 1132116393}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1145287413
 GameObject:
   m_ObjectHideFlags: 0
@@ -1604,6 +1631,11 @@ MonoBehaviour:
   parentsPosition: {fileID: 959580403}
   detailPanel: {fileID: 1132116396}
   CurrentMaxLevelReachText: {fileID: 1865034102}
+  prevZoneButton: {fileID: 1132116398}
+  nextZoneButton: {fileID: 1132116395}
+  zoneTitleText: {fileID: 0}
+  cloudOverlay: {fileID: 1132116394}
+  lockFutureZonesWithClouds: 1
   horizontalSpacing: 200
   verticalAmplitude: 200
   frequency: 2
@@ -2071,7 +2103,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8914183523562320468, guid: 42b407169e5477b80a5cae8ac3042aee, type: 3}
       propertyPath: m_Name
-      value: DeckSelectionList (1)
+      value: DeckSelectionList
       objectReference: {fileID: 0}
     - target: {fileID: 8914183523562320468, guid: 42b407169e5477b80a5cae8ac3042aee, type: 3}
       propertyPath: m_IsActive
@@ -3324,6 +3356,10 @@ PrefabInstance:
     - target: {fileID: 5694494659955244285, guid: c2bc14efd6fc4c122ae8d4230067d53c, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001537558519804440, guid: c2bc14efd6fc4c122ae8d4230067d53c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9061334857497483606, guid: c2bc14efd6fc4c122ae8d4230067d53c, type: 3}
       propertyPath: m_LocalPosition.x

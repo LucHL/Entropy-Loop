@@ -12,15 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6238a96c613d7fa43b0816324de0fb82, type: 3}
   m_Name: BossDeck
   m_EditorClassIdentifier: Assembly-CSharp::DeckData
-  deckName: Effondrés
-  commander: {fileID: 11400000, guid: 03a386616b984df55ada4834f89e8c9a, type: 2}
+  deckName: Boss
+  commander: {fileID: 11400000, guid: a46c34c7b9a3125ab87d23294ef8db3e, type: 2}
   cards:
-  - {fileID: 11400000, guid: 03a386616b984df55ada4834f89e8c9a, type: 2}
-  - {fileID: 11400000, guid: 79c5d35350f277905b2a7aa664339eac, type: 2}
-  - {fileID: 11400000, guid: eeef6be012806e6708ef9dd5a065ba8b, type: 2}
-  - {fileID: 11400000, guid: 466a3214eec4daa19a9834aa967e72ec, type: 2}
-  unlockLevel: 50
-  showInSelection: 1
+  - {fileID: 11400000, guid: a46c34c7b9a3125ab87d23294ef8db3e, type: 2}
+  unlockLevel: 0
+  showInSelection: 0
   displayName: 
   category: "N\xC9ANT & ENTROPIE"
   grimoireTitle: "Le Codex des Effondr\xE9s"
