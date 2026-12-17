@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0020b40e33e677b468780b273fcae1c4, type: 3}
-  m_Name: Durrok_Card
-  m_EditorClassIdentifier: 
-  cardName: Durrok
-  cardImage: {fileID: 21300000, guid: 09c4d94888134bb0490f605d847fb38e, type: 3}
-  unitColor: {r: 0.7584905, g: 0, b: 0.6475101, a: 0}
-  unitPrefab: {fileID: 6774719691583486067, guid: 19aa38e16b77b3766bddc2e15d9ae0f6, type: 3}
-  manaCost: 6
-  goldCost: 100
+  m_Name: Paladin_Card
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Paladin
+  cardImage: {fileID: 21300000, guid: 671504f14f6a2fee99944711a800b7aa, type: 3}
+  unitColor: {r: 0, g: 0, b: 0, a: 0}
+  unitPrefab: {fileID: 6774719691583486067, guid: d078a447de077b96a94417630435445b, type: 3}
+  manaCost: 3
+  goldCost: 50
