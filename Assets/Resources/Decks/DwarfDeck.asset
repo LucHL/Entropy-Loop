@@ -15,15 +15,11 @@ MonoBehaviour:
   deckName: Nains
   commander: {fileID: 11400000, guid: 09df8f996a40292f6afa25d7e993f054, type: 2}
   cards:
-  - {fileID: 11400000, guid: 5e578eafb6ac8386ca1cce486d964942, type: 2}
-  - {fileID: 11400000, guid: 0870cae1086570173affc08965ce90dd, type: 2}
-  - {fileID: 11400000, guid: e09cfa48db8d7b0d49e296e76b28eda7, type: 2}
-  - {fileID: 11400000, guid: 0128a646654f35b9b88d82aefdd1710a, type: 2}
   - {fileID: 11400000, guid: c6d1576d259f612b3be2aa871144fe26, type: 2}
   - {fileID: 11400000, guid: 608bf5131248a516bb9ead77eb81f8db, type: 2}
   - {fileID: 11400000, guid: 09df8f996a40292f6afa25d7e993f054, type: 2}
   - {fileID: 11400000, guid: edddb6d4e5e3fa9c78723f6169d8400e, type: 2}
-  unlockLevel: 4
+  unlockLevel: 5
   showInSelection: 1
   displayName: 
   category: FORGES & RUNES
