@@ -180,15 +180,32 @@ public class Units : MonoBehaviour
 
     public void ResetUnit()
     {
-        gameObject.SetActive(true);
+        StopAllCoroutines();
 
+        gameObject.SetActive(true);
         gameObject.layer = 0;
         isAlive = true;
-        hpSlider.value = totalHealth;
+
+        hp = totalHealth;
+        if (hpSlider != null) {
+            hpSlider.value = totalHealth > 0f ? 1f : 0f;
+        }
+
         gameObject.transform.SetPositionAndRotation(backupUnits.position, backupUnits.rotation);
-        unitsRigidbody.isKinematic = true;
+        if (unitsRigidbody != null) {
+            unitsRigidbody.isKinematic = true;
+        }
 
         target = null;
+        targetUnitsComponent = null;
+        currentAnimationState = AnimationState.Idle;
+
+        if (animator != null) {
+            animator.ResetTrigger("Die");
+            animator.Rebind();
+            animator.Update(0f);
+        }
+
         BugTracker.Info("Entity '" + gameObject.name + "' has been reset.");
         Start();
     }
@@ -274,11 +291,19 @@ public class Units : MonoBehaviour
 
         currentAnimationState = newState;
 
-        animator.SetBool("IsIdle", newState == AnimationState.Idle);
-        animator.SetBool("IsMoving", newState == AnimationState.Moving);
-        animator.SetBool("IsAttacking", newState == AnimationState.Attacking);
-        if (newState == AnimationState.Dead)
-            animator.SetTrigger("Die");
+        if (animator != null) {
+            if (newState != AnimationState.Dead) {
+                animator.ResetTrigger("Die");
+            }
+
+            animator.SetBool("IsIdle", newState == AnimationState.Idle);
+            animator.SetBool("IsMoving", newState == AnimationState.Moving);
+            animator.SetBool("IsAttacking", newState == AnimationState.Attacking);
+
+            if (newState == AnimationState.Dead) {
+                animator.SetTrigger("Die");
+            }
+        }
     }
 
     protected virtual void Capacite()

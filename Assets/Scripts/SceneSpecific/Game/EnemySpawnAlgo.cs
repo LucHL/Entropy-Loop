@@ -269,8 +269,8 @@ public class EnemySpawnAlgo : MonoBehaviour
             case Strategy.BigUnits:
                 return allEntity.OrderByDescending(c => c.manaCost >= 5).ToList();
 
-            // case Strategy.Boss:
-            //     return allEntity;
+            case Strategy.Boss:
+                return allEntity;
 
             case Strategy.Aggressive:
                 return allEntity.Where(c =>

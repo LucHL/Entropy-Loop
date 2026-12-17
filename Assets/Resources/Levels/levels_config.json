@@ -63,7 +63,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": ["DwarfDeck"],
+            "deck": ["NatureDeck"],
             "manaCost": [9],
             "difficulty": "medium"
         }
@@ -160,13 +160,13 @@
         "panelDetail": {
             "levelTitle": "Le Seuil de la Reine",
             "levelDescription": "L’approche de son territoire",
-            "totalPhases": 1,
+            "totalPhases": 3,
             "levelZone": "foret"
         },
         "spawnAlgo": {
-            "spawnStartegy": [3],
-            "deck": ["NatureDeck"],
-            "manaCost": [24],
+            "spawnStartegy": [3, 3, 2],
+            "deck": ["NatureDeck", "NatureDeck", "BossDeck"],
+            "manaCost": [24, 24, 10],
             "difficulty": "hard"
         }
     },
