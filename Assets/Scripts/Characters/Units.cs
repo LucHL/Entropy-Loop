@@ -78,6 +78,8 @@ public class Units : MonoBehaviour
     /* end */
     public bool isAlive = true;
     public UnitsTeam team;
+    public CardData InspectionCard { get; set; }
+    public Sprite InspectionArtwork { get; set; }
 
     [Header("Audio")]
     public AudioSource audioSource;

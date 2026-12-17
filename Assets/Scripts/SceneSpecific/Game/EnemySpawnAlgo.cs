@@ -23,6 +23,9 @@ public class EnemySpawnAlgo : MonoBehaviour
 
     public static EnemySpawnAlgo instance;
 
+    [SerializeField] CardData tigerCard;
+    [SerializeField] Sprite crocodileCard;
+
     public int manaMax = 10;
     public int currentMana;
     public Strategy currentStrategy;

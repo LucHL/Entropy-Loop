@@ -23,7 +23,6 @@ public class GameLoopManager : MonoBehaviour
 
     public bool isGameRunning = false;
     public List<GameObject> playerUnits = new();
-    private List<CardData> playerCardData = new();
     private List<GameObject> enemyUnits = new();
 
     void Awake()
@@ -112,7 +111,8 @@ public class GameLoopManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) {
+        var hud = GetComponent<EntropyLoopHud>();
+        if (Input.GetKeyDown(KeyCode.Escape) && !(hud && hud.IsInspectingUnit)) {
             if (GameManager.instance.isPaused) {
                 CloseSettings();
             } else {
@@ -120,20 +120,11 @@ public class GameLoopManager : MonoBehaviour
             }
         }
 
-        if (isGameRunning)
-            return;
-
-        if (Input.GetMouseButtonDown(1)) { // right click
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-            if (Physics.Raycast(ray, out RaycastHit hit)) {
-                GameObject clickedObject = hit.collider.gameObject;
-
-                if (clickedObject.GetComponentInChildren<EntityTeam>() != null
-                && clickedObject.GetComponentInChildren<EntityTeam>().CompareTag("Champion")) {
-                    RemoveUnit(clickedObject);
-                }
-            }
+        if (!isGameRunning && Input.GetMouseButtonDown(1)
+            && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
+        {
+            var unit = hud ? hud.GetPointedUnit() : null;
+            if (unit && unit.team == UnitsTeam.Player) RemoveUnit(unit.gameObject);
         }
     }
 
@@ -149,15 +140,7 @@ public class GameLoopManager : MonoBehaviour
 
     private void RemoveUnit(GameObject unit)
     {
-        CardData card = null;
-        foreach (CardData cardData in playerCardData) {
-            if (cardData != null && cardData.unitPrefab != null) {
-                if (unit.name.StartsWith(cardData.unitPrefab.name)) {
-                    card = cardData;
-                    break;
-                }
-            }
-        }
+        var card = unit.GetComponent<Units>().InspectionCard;
 
         if (playerUnits.Contains(unit)) {
             playerUnits.Remove(unit);
@@ -166,7 +149,6 @@ public class GameLoopManager : MonoBehaviour
 
             BugTracker.Info("'" + unit.name + "' has been remove from the playerUnits list.");
             DeckManager.instance.AddCardInDeck(card);
-            playerCardData.Remove(card);
             return;
         }
         if (enemyUnits.Contains(unit)) {
@@ -174,7 +156,6 @@ public class GameLoopManager : MonoBehaviour
             Destroy(unit);
 
             BugTracker.Info("'" + unit.name + "' has been remove from the enemyUnits list.");
-            playerCardData.Remove(card);
             return;
         }
     }
@@ -302,8 +283,6 @@ public class GameLoopManager : MonoBehaviour
 
     public GameObject GetSelectedUnitPrefab()
     {
-        playerCardData.Add(selectedCard.cardData);
-
         return selectedCard != null ? selectedCard.cardData.unitPrefab : null;
     }
 }
