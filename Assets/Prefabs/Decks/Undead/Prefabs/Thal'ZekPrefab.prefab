@@ -117,6 +117,7 @@ MonoBehaviour:
   attackEffect: {fileID: 0}
   isGameRunning: 0
   particulCapacite: {fileID: 9017484664307500583, guid: 1245b8d2997d5b34fb1637be70a7eb05, type: 3}
+  defaultInspectionCard: {fileID: 11400000, guid: 03a386616b984df55ada4834f89e8c9a, type: 2}
 --- !u!195 &6895135250863905532
 NavMeshAgent:
   m_ObjectHideFlags: 0

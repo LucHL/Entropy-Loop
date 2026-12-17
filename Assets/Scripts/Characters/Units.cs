@@ -78,7 +78,14 @@ public class Units : MonoBehaviour
     /* end */
     public bool isAlive = true;
     public UnitsTeam team;
-    public CardData InspectionCard { get; set; }
+    [SerializeField] CardData defaultInspectionCard;
+    CardData assignedInspectionCard;
+
+    public CardData InspectionCard
+    {
+        get => assignedInspectionCard ? assignedInspectionCard : defaultInspectionCard;
+        set => assignedInspectionCard = value;
+    }
     public Sprite InspectionArtwork { get; set; }
 
     [Header("Audio")]

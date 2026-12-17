@@ -116,7 +116,8 @@ public sealed class EntropyLoopHud : MonoBehaviour
             return;
 
         inspectingUnit = true;
-        var artwork = unit.InspectionCard ? unit.InspectionCard.cardImage : unit.InspectionArtwork;
+        var artwork = unit.InspectionCard && unit.InspectionCard.cardImage
+            ? unit.InspectionCard.cardImage : unit.InspectionArtwork;
         cardShade.SetActive(true);
         cardPreview.sprite = artwork;
         cardPreview.gameObject.SetActive(artwork != null);

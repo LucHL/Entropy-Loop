@@ -17,6 +17,7 @@ public class EnemySpawnAlgo : MonoBehaviour
     private struct SpawnCandidate
     {
         public GameObject prefab;
+        public CardData card;
         public int manaCost;
         public UnitsClass unitsClass;
     }
@@ -135,6 +136,7 @@ public class EnemySpawnAlgo : MonoBehaviour
 
             result.Add(new SpawnCandidate {
                 prefab = card.unitPrefab,
+                card = card,
                 manaCost = card.manaCost,
                 unitsClass = unitComp.unitsClass
             });
@@ -176,6 +178,7 @@ public class EnemySpawnAlgo : MonoBehaviour
             Units spawnedUnit = entityInstance.GetComponentInChildren<Units>();
             if (spawnedUnit != null) {
                 spawnedUnit.manaCost = entry.manaCost;
+                spawnedUnit.InspectionCard = entry.card;
             }
 
             entityInstance.GetComponentInChildren<EntityTeam>().ChangeTeam(UnitsTeam.Enemy);

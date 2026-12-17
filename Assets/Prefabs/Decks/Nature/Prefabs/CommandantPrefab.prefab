@@ -118,6 +118,7 @@ MonoBehaviour:
   isGameRunning: 0
   pathHeightOffset: 0.05
   canMoveDiagonally: 0
+  defaultInspectionCard: {fileID: 11400000, guid: 49c7ce8f004b7cfbdaddcbe3758bc978, type: 2}
 --- !u!195 &6895135250863905532
 NavMeshAgent:
   m_ObjectHideFlags: 0

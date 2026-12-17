@@ -29,6 +29,7 @@ public sealed class CombatUnitFeedback : MonoBehaviour
         public RectTransform rect, fill, trail;
         public Image color;
         public TMP_Text label;
+        public RectTransform[] mageBadges;
         public float fraction = 1, delay, flashUntil;
         public bool flashing;
         public int hitSequence;
@@ -163,6 +164,42 @@ public sealed class CombatUnitFeedback : MonoBehaviour
         bursts.Add(burst);
     }
 
+    static void RefreshMageBadges(Bar bar, int mask)
+    {
+        if (bar.mageBadges == null)
+        {
+            if (mask == 0) return;
+            string[] symbols = { "ATK", "DEF", "+PV", "VIT" };
+            Color32[] colors = { new(255, 151, 103, 255), new(130, 204, 255, 255),
+                new(130, 255, 176, 255), new(219, 169, 255, 255) };
+            bar.mageBadges = new RectTransform[symbols.Length];
+            for (int i = 0; i < symbols.Length; i++)
+            {
+                var size = new Vector2(32, 20);
+                var tile = Panel(symbols[i], bar.rect, new Color32(18, 12, 31, 255), Vector2.zero, size);
+                var caption = Text(symbols[i], tile.rectTransform, 12, size);
+                caption.color = colors[i];
+                caption.fontStyle = FontStyles.Bold;
+                bar.mageBadges[i] = tile.rectTransform;
+            }
+        }
+
+        int count = 0;
+        for (int i = 0; i < bar.mageBadges.Length; i++)
+            if ((mask & (1 << i)) != 0) count++;
+
+        float x = -(count - 1) * 17f;
+        for (int i = 0; i < bar.mageBadges.Length; i++)
+        {
+            var badge = bar.mageBadges[i];
+            bool visible = (mask & (1 << i)) != 0;
+            badge.gameObject.SetActive(visible);
+            if (!visible) continue;
+            badge.anchoredPosition = new Vector2(x, -27f);
+            x += 34f;
+        }
+    }
+
     void LateUpdate()
     {
         var camera = Camera.main;
@@ -179,6 +216,11 @@ public sealed class CombatUnitFeedback : MonoBehaviour
             b.rect.gameObject.SetActive(visible && screen.z > 0);
             if (!visible) continue;
             Position(b.rect, screen);
+            int mageIcons = 0;
+            foreach (var caster in bars.Keys)
+                if (caster is Mage mage && mage && mage.isAlive && mage.isActiveAndEnabled && mage.isGameRunning)
+                    mageIcons |= mage.GetBuffIcons(b.unit);
+            RefreshMageBadges(b, mageIcons);
             float value = Mathf.Clamp01(b.unit.hp / Mathf.Max(1, b.unit.totalHealth));
             if (value > b.fraction) b.fraction = value;
             b.delay -= Time.deltaTime;

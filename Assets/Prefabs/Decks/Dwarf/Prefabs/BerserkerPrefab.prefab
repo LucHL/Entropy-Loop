@@ -121,6 +121,7 @@ MonoBehaviour:
   capacityDuration: 8
   attackSpeedMultiplier: 2
   allowDiagonalTile: 0
+  defaultInspectionCard: {fileID: 11400000, guid: c6d1576d259f612b3be2aa871144fe26, type: 2}
 --- !u!195 &6895135250863905532
 NavMeshAgent:
   m_ObjectHideFlags: 0

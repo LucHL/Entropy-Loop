@@ -32,6 +32,19 @@ public class Mage : Dwarf
     [SerializeField] private float healPerSecond = 3f;
     [SerializeField] private float bonusAttackRate = 1.5f;
 
+    [Header("Retour visuel et sonore")]
+    [SerializeField] GameObject fireballEffect, buffEffect;
+    [SerializeField] AudioClip fireballSound, buffSound;
+    [SerializeField] UnityEngine.Audio.AudioMixerGroup sfxMixer;
+
+    public int GetBuffIcons(Units ally)
+    {
+        int icons = buffedDwarves.Contains(ally) ? 1 << (int)RandomBuffType.BonusAttackSpeed : 0;
+        foreach (var buff in activeCapacityBuffs)
+            if (buff.unit == ally) icons |= 1 << (int)buff.buffType;
+        return icons;
+    }
+
     private readonly List<Units> buffedDwarves = new List<Units>();
     private readonly List<AppliedAllyBuff> activeCapacityBuffs = new List<AppliedAllyBuff>();
     private Coroutine capacityRoutine;
@@ -51,6 +64,50 @@ public class Mage : Dwarf
         entityType = EntityType.Basic;
         EntityHasCapacity = true;
         base.Start();
+    }
+
+    public override void Attack()
+    {
+        if (target)
+        {
+            PlayMagicSound(fireballSound);
+            if (fireballEffect)
+            {
+                Vector3 destination = target.transform.position + Vector3.up;
+                Vector3 origin = transform.position + Vector3.up;
+                Vector3 towardTarget = Vector3.ProjectOnPlane(destination - origin, Vector3.up);
+                float forwardOffset = Mathf.Min(.65f, towardTarget.magnitude * .5f);
+                origin += towardTarget.normalized * forwardOffset;
+                StartCoroutine(FlyFireball(origin, destination));
+            }
+        }
+        base.Attack();
+    }
+
+    IEnumerator FlyFireball(Vector3 origin, Vector3 destination)
+    {
+        const float duration = .25f;
+        var effect = Instantiate(fireballEffect, origin, Quaternion.identity);
+        Destroy(effect, duration);
+        for (float elapsed = 0f; effect && elapsed < duration; elapsed += Time.deltaTime)
+        {
+            float progress = elapsed / duration;
+            effect.transform.position = Vector3.Lerp(origin, destination, progress)
+                + Vector3.up * (.5f * Mathf.Sin(progress * Mathf.PI));
+            yield return null;
+        }
+    }
+
+    void PlayMagicSound(AudioClip clip)
+    {
+        if (!clip) return;
+        if (!audioSource)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.outputAudioMixerGroup = sfxMixer;
+        }
+        audioSource.PlayOneShot(clip, .45f);
     }
 
     private bool IsWithinOneTile(Units targetUnit)
@@ -204,8 +261,11 @@ public class Mage : Dwarf
             }
 
             activeCapacityBuffs.Add(record);
+            if (buffEffect && SpawnParticuleManager.instance)
+                SpawnParticuleManager.instance.Init(buffEffect, ally.transform, 1.25f);
         }
 
+        if (activeCapacityBuffs.Count > 0) PlayMagicSound(buffSound);
         isCapacityActive = true;
         capacityRoutine = StartCoroutine(CapacityRoutine(chosenBuff, capacityDuration));
     }
