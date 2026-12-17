@@ -1,8 +1,9 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 /// <summary>Entropy Loop HUD. Reuses the scene's real cards and gameplay managers.</summary>
 public sealed class EntropyLoopHud : MonoBehaviour
@@ -26,6 +27,13 @@ public sealed class EntropyLoopHud : MonoBehaviour
     [SerializeField] Transform resultPanel;
     [SerializeField] TMP_Text resultTitle, resultMessage, resultAction;
     [SerializeField] Image resultDivider;
+    [SerializeField] RectTransform inspectionPanel;
+    [SerializeField] TMP_Text inspectionText;
+    [SerializeField] Image cardPreview;
+    [SerializeField] GameObject cardShade;
+    readonly List<RaycastResult> pointerHits = new();
+    PointerEventData pointer;
+    bool inspectingUnit;
     bool built;
     int lastMana = -1;
     int lastMaxMana = -1;
@@ -38,7 +46,83 @@ public sealed class EntropyLoopHud : MonoBehaviour
         Refresh();
     }
 
-    void LateUpdate() { if (built) { Refresh(); RefreshJournal(); } }
+    void LateUpdate() { if (built) { Refresh(); RefreshJournal(); UpdateInspection(); } }
+
+    public bool IsInspectingUnit => inspectingUnit;
+
+    public Units GetPointedUnit()
+    {
+        if (!Camera.main || !EventSystem.current || (GameManager.instance && GameManager.instance.isPaused)
+            || (ShopManager.instance && ShopManager.instance.IsOpen) || cardShade.activeInHierarchy
+            || (journalPanel && journalPanel.gameObject.activeInHierarchy)
+            || (resultPanel && resultPanel.gameObject.activeInHierarchy)
+            || GameModeManager.selectedDeck == null)
+            return null;
+
+        if (pointer == null) pointer = new PointerEventData(EventSystem.current);
+        pointer.Reset();
+        pointer.position = Input.mousePosition;
+        pointerHits.Clear();
+        EventSystem.current.RaycastAll(pointer, pointerHits);
+        foreach (var hitUI in pointerHits)
+            if (hitUI.gameObject.CompareTag("BlockClick") || hitUI.gameObject.GetComponentInParent<Selectable>())
+                return null;
+
+        var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        if (!Physics.Raycast(ray, out var hit)) return null;
+        var unit = hit.collider.GetComponentInParent<Units>();
+        return unit && unit.isAlive ? unit : null;
+    }
+
+    void UpdateInspection()
+    {
+        if (inspectingUnit)
+        {
+            if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Escape))
+            {
+                cardPreview.gameObject.SetActive(false);
+                cardShade.SetActive(false);
+                inspectionPanel.gameObject.SetActive(false);
+                inspectingUnit = false;
+            }
+            return;
+        }
+
+        var unit = GetPointedUnit();
+        inspectionPanel.gameObject.SetActive(unit != null);
+        if (!unit) return;
+
+        string name = unit.InspectionCard ? unit.InspectionCard.cardName
+            : unit.InspectionArtwork ? unit.InspectionArtwork.name
+            : unit is Enemy ? "Guerrier ennemi" : unit.name.Replace("(Clone)", "").Trim();
+        float tileSize = VoidMapGeneratorGPU.instance ? VoidMapGeneratorGPU.instance.chessTile : 1f;
+        inspectionText.text = $"<b><color=#C2A66F>{name}</color></b>\n"
+            + $"{(unit.team == UnitsTeam.Player ? "Allié" : "Ennemi")}   •   Mana {unit.manaCost}\n"
+            + $"PV {Mathf.CeilToInt(Mathf.Max(0, unit.hp))} / {Mathf.CeilToInt(unit.totalHealth)}\n"
+            + $"Attaque {unit.damagePerAttack:0.##}   •   Défense {unit.defense:0.##}\n"
+            + $"Portée {unit.attackRange / Mathf.Max(.01f, tileSize):0.##}   •   Cadence {unit.attackRate:0.##}";
+
+        var parent = (RectTransform)inspectionPanel.parent;
+        var bounds = parent.rect;
+        var hudCanvas = canvas.GetComponent<Canvas>();
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, Input.mousePosition,
+            hudCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : hudCanvas.worldCamera, out var local);
+        var half = inspectionPanel.rect.size * .5f;
+        float x = Mathf.Clamp(local.x + half.x + 18, bounds.xMin + half.x, bounds.xMax - half.x);
+        float y = Mathf.Clamp(local.y - half.y - 18, bounds.yMin + half.y, bounds.yMax - half.y);
+        inspectionPanel.anchoredPosition = new Vector2(x, y);
+
+        if (!Input.GetMouseButtonDown(1) || Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+            return;
+
+        inspectingUnit = true;
+        var artwork = unit.InspectionCard ? unit.InspectionCard.cardImage : unit.InspectionArtwork;
+        cardShade.SetActive(true);
+        cardPreview.sprite = artwork;
+        cardPreview.gameObject.SetActive(artwork != null);
+        inspectionPanel.gameObject.SetActive(!artwork);
+        inspectionPanel.anchoredPosition = Vector2.zero;
+    }
 
     public void ShowResult(bool victory)
     {

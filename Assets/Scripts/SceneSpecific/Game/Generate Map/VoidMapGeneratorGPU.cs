@@ -240,7 +240,6 @@ public class VoidMapGeneratorGPU : MonoBehaviour
         if (EnemySpawnAlgo.instance != null)
             EnemySpawnAlgo.instance.SpawnEnemies(chessTile);
 
-        ApplyVoidAtmosphere();
     }
 
     void OnValidate()
@@ -338,7 +337,6 @@ public class VoidMapGeneratorGPU : MonoBehaviour
             EnemySpawnAlgo.instance.SpawnEnemies(chessTile);
 
         // Ambiance du néant : le ciel et le brouillard se corrompent avec la phase
-        ApplyVoidAtmosphere();
     }
 
     // ──────────────────────────────────────────────────────────────────
@@ -1300,38 +1298,6 @@ public class VoidMapGeneratorGPU : MonoBehaviour
             if (d < 7f) c += (1f - Mathf.Max(0f, d) / 7f) * 0.55f;
         }
         return Mathf.Clamp01(c);
-    }
-
-    // Brouillard et lumière virent au violet sombre à mesure que la
-    // planète se désagrège (phase 2 → 5)
-    void ApplyVoidAtmosphere()
-    {
-        if (phase < 2) return;
-        float t = Mathf.InverseLerp(2f, 5f, phase);
-        RenderSettings.fog        = true;
-        RenderSettings.fogMode    = FogMode.ExponentialSquared;
-        RenderSettings.fogColor   = Color.Lerp(new Color(0.22f, 0.16f, 0.30f), new Color(0.05f, 0.03f, 0.09f), t);
-        RenderSettings.fogDensity = Mathf.Lerp(0.012f, 0.030f, t);
-        RenderSettings.ambientMode         = UnityEngine.Rendering.AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor     = Color.Lerp(new Color(0.20f, 0.16f, 0.30f), new Color(0.10f, 0.06f, 0.18f), t);
-        RenderSettings.ambientEquatorColor = Color.Lerp(new Color(0.14f, 0.11f, 0.20f), new Color(0.07f, 0.04f, 0.12f), t);
-        RenderSettings.ambientGroundColor  = Color.Lerp(new Color(0.05f, 0.04f, 0.07f), new Color(0.03f, 0.02f, 0.05f), t);
-
-        // Le ciel clair tue l'angoisse : on le remplace par un ciel du néant
-        // (violet quasi noir, sans soleil) de plus en plus sombre avec la phase
-        Shader skyProc = Shader.Find("Skybox/Procedural");
-        if (skyProc != null)
-        {
-            Material sky = new Material(skyProc);
-            sky.SetFloat("_SunSize", 0f);
-            sky.SetFloat("_SunSizeConvergence", 1f);
-            sky.SetFloat("_AtmosphereThickness", 0.35f);
-            sky.SetColor("_SkyTint",     Color.Lerp(new Color(0.12f, 0.09f, 0.20f), new Color(0.05f, 0.03f, 0.10f), t));
-            sky.SetColor("_GroundColor", new Color(0.02f, 0.02f, 0.04f));
-            sky.SetFloat("_Exposure",    Mathf.Lerp(0.45f, 0.15f, t));
-            RenderSettings.skybox = sky;
-        }
-        DynamicGI.UpdateEnvironment();
     }
 
     // Place un arbre : essence tirée au sort pour une forêt variée et vivante

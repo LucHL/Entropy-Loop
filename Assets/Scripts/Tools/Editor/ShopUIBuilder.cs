@@ -178,7 +178,7 @@ public static class ShopUIBuilder
         manager.openButton = shopButton != null ? shopButton.GetComponent<Button>() : null;
         manager.merchant = merchant;
         manager.cardsContainer = cardsGrid;
-        manager.hiddenWhileOpen = new[] { manabar, shopButton }
+        manager.hiddenWhileOpen = new[] { manabar }
             .Where(t => t != null)
             .Select(t => t.gameObject)
             .ToArray();
