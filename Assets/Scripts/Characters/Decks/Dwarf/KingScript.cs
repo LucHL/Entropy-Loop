@@ -35,13 +35,13 @@ public class King : Dwarf
 
     protected override void Start()
     {
-        speed = 0.85f;
-        attackRate = 1.4f;
-        totalHealth = 5 * multiplierTotalHp;
+        speed = 1f;
+        attackRate = 0.8f;
+        totalHealth = 12 * multiplierTotalHp;
         damagePerAttack = 3;
-        defense = 3;
+        defense = 8;
 
-        manaCost = 4;
+        manaCost = 6;
         team = UnitsTeam.Player;
         entityType = EntityType.Champion;
         EntityHasCapacity = true;
