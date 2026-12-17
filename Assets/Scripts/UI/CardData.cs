@@ -9,4 +9,6 @@ public class CardData : ScriptableObject
     public GameObject unitPrefab;
     public int manaCost;
     public int goldCost;
+    public bool dwarf;
+    public bool runeSmith;
 }

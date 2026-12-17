@@ -109,8 +109,11 @@ public class GridCell : MonoBehaviour
                 spawnedUnit = Instantiate(unitPrefab, Vector3.Scale(transform.position, new(1f, 1f, 1f)), Quaternion.identity);
                 spawnedUnit.GetComponentInChildren<EntityTeam>().ChangeTeam(UnitsTeam.Player);
 
-                spawnedUnit.GetComponent<Units>().InspectionCard = GameLoopManager.instance.selectedCard.cardData;
+                var unit = spawnedUnit.GetComponent<Units>();
+                unit.InspectionCard = GameLoopManager.instance.selectedCard.cardData;
+                if (unit.InspectionCard.dwarf) unit.GetRunes();
                 GameLoopManager.instance.RegisterUnit(spawnedUnit, true);
+                FindFirstObjectByType<GridDragAndDrop>()?.PlayDustEffect(transform.position);
 
                 BugTracker.Info("Unit '"+unitPrefab.name+"' spawned.");
                 return true;

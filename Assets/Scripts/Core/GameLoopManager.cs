@@ -238,7 +238,9 @@ public class GameLoopManager : MonoBehaviour
         if (!playerUnits.Any())
             enabled = !enabled;
 
+        bool startsCombat = enabled && !isGameRunning;
         isGameRunning = enabled;
+        if (startsCombat) GetComponent<EntropyLoopHud>()?.OnBattleStarted();
 
         GameObject[] entities = GameObject.FindGameObjectsWithTag("Entities");
         if (entities == null)

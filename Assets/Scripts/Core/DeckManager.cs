@@ -42,6 +42,8 @@ public class DeckManager : MonoBehaviour
             foreach (HandSlot slot in handSlots) {
                 if (slot.IsEmpty()) {
                     slot.SetCard(drawnCard);
+                    if (GameLoopManager.instance)
+                        GameLoopManager.instance.GetComponent<EntropyLoopHud>()?.OnCardDrawn(slot);
                     UpdateNbrCardInDeck();
                     return;
                 }
@@ -61,6 +63,8 @@ public class DeckManager : MonoBehaviour
             foreach (HandSlot slot in handSlots) {
                 if (slot.IsEmpty()) {
                     slot.SetCard(drawnCard);
+                    if (GameLoopManager.instance)
+                        GameLoopManager.instance.GetComponent<EntropyLoopHud>()?.OnCardDrawn(slot);
                     UpdateNbrCardInDeck();
                     return;
                 }

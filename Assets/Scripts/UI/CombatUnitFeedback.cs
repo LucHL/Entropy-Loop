@@ -29,6 +29,7 @@ public sealed class CombatUnitFeedback : MonoBehaviour
         public RectTransform rect, fill, trail;
         public Image color;
         public TMP_Text label;
+        public RectTransform[] runeIcons;
         public float fraction = 1, delay, flashUntil;
         public bool flashing;
         public int hitSequence;
@@ -109,6 +110,8 @@ public sealed class CombatUnitFeedback : MonoBehaviour
         bool blocked = Mathf.Approximately(amount, 0), heal = amount < 0;
         Color color = blocked ? new Color32(130, 208, 255, 255) : heal ? new Color32(103, 255, 174, 255) : new Color32(255, 224, 172, 255);
         bool heavy = amount >= unit.totalHealth * .2f;
+        if ((blocked || heavy) && GameLoopManager.instance)
+            GameLoopManager.instance.GetComponent<EntropyLoopHud>()?.PlayImpact();
         string caption = blocked ? "BLOQUÉ" : (heal ? "+" : "−") + Mathf.Abs(amount).ToString("0.#");
         bar.hitSequence = Time.time - bar.lastHit < .3f ? (bar.hitSequence + 1) % 4 : 0;
         bar.lastHit = Time.time;
@@ -163,6 +166,45 @@ public sealed class CombatUnitFeedback : MonoBehaviour
         bursts.Add(burst);
     }
 
+    void RefreshRunes(Bar bar)
+    {
+        var unit = bar.unit;
+        var runes = unit.Runes;
+        if (!runes) return;
+        if (bar.runeIcons == null)
+        {
+            bar.runeIcons = new RectTransform[4];
+            string[] labels = { "ATK", "DEF", "+PV", "VIT" };
+            Color32[] colors = { new(255, 138, 95, 255), new(126, 201, 255, 255),
+                new(120, 255, 161, 255), new(218, 172, 255, 255) };
+            for (int i = 0; i < labels.Length; i++)
+            {
+                var badge = Panel(labels[i], bar.rect, new Color32(18, 12, 31, 255),
+                    Vector2.zero, new Vector2(32, 20));
+                var text = Text(labels[i], badge.rectTransform, 12, new Vector2(32, 20));
+                text.color = colors[i];
+                text.fontStyle = FontStyles.Bold;
+                bar.runeIcons[i] = badge.rectTransform;
+            }
+        }
+
+        int count = 0;
+        for (int index = 0; index < bar.runeIcons.Length; index++)
+        {
+            var icon = bar.runeIcons[index];
+            bool active = index == 3 ? runes.HasSpeed : runes.Has((RuneBonuses.Bonus)index);
+            icon.gameObject.SetActive(active);
+            if (active) count++;
+        }
+        float x = -(count - 1) * 17f;
+        foreach (var icon in bar.runeIcons)
+        {
+            if (!icon.gameObject.activeSelf) continue;
+            icon.anchoredPosition = new Vector2(x, -27f);
+            x += 34f;
+        }
+    }
+
     void LateUpdate()
     {
         var camera = Camera.main;
@@ -179,6 +221,7 @@ public sealed class CombatUnitFeedback : MonoBehaviour
             b.rect.gameObject.SetActive(visible && screen.z > 0);
             if (!visible) continue;
             Position(b.rect, screen);
+            RefreshRunes(b);
             float value = Mathf.Clamp01(b.unit.hp / Mathf.Max(1, b.unit.totalHealth));
             if (value > b.fraction) b.fraction = value;
             b.delay -= Time.deltaTime;

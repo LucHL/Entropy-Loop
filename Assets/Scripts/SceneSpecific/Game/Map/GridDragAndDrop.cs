@@ -107,14 +107,13 @@ public class GridDragAndDrop : MonoBehaviour
         selectedUnit = null;
     }
 
-    private void PlayDustEffect(Vector3 position)
+    public void PlayDustEffect(Vector3 position)
     {
+        if (spawnSound && audioSource) audioSource.PlayOneShot(spawnSound);
+
         if (dustEffectPrefab != null) {
             ParticleSystem dustInstance = Instantiate(dustEffectPrefab, position, Quaternion.identity);
             dustInstance.Play();
-
-            if (spawnSound != null)
-                audioSource.PlayOneShot(spawnSound);
 
             Destroy(dustInstance.gameObject, dustInstance.main.duration + dustInstance.main.startLifetime.constantMax);
         }

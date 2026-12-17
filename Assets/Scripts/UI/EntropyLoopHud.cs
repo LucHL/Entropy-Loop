@@ -34,6 +34,9 @@ public sealed class EntropyLoopHud : MonoBehaviour
     readonly List<RaycastResult> pointerHits = new();
     PointerEventData pointer;
     bool inspectingUnit;
+    [SerializeField] AudioSource actionAudio;
+    [SerializeField] AudioClip drawSound, battleSound, impactSound;
+    float lastImpactSound = float.NegativeInfinity;
     bool built;
     int lastMana = -1;
     int lastMaxMana = -1;
@@ -47,6 +50,49 @@ public sealed class EntropyLoopHud : MonoBehaviour
     }
 
     void LateUpdate() { if (built) { Refresh(); RefreshJournal(); UpdateInspection(); } }
+
+    public void OnCardDrawn(HandSlot slot)
+    {
+        PlayActionSound(drawSound, .35f);
+        StartCoroutine(Pulse(slot.GetComponent<Image>(), Violet));
+    }
+
+    public void OnBattleStarted()
+    {
+        PlayActionSound(battleSound, .42f);
+        StartCoroutine(Pulse(phase.GetComponentInParent<Image>(), Gold));
+    }
+
+    public void PlayImpact()
+    {
+        if (Time.unscaledTime - lastImpactSound < .12f) return;
+        lastImpactSound = Time.unscaledTime;
+        PlayActionSound(impactSound, .22f);
+    }
+
+    void PlayActionSound(AudioClip clip, float volume)
+    {
+        if (actionAudio && clip) actionAudio.PlayOneShot(clip, volume);
+    }
+
+    static IEnumerator Pulse(Image image, Color tint)
+    {
+        if (!image) yield break;
+        var flash = image.gameObject.AddComponent<Outline>();
+        flash.useGraphicAlpha = false;
+        float start = Time.unscaledTime;
+        const float duration = .28f;
+        while (flash)
+        {
+            float t = (Time.unscaledTime - start) / duration;
+            if (t >= 1f) break;
+            tint.a = 1f - t;
+            flash.effectColor = tint;
+            flash.effectDistance = Vector2.one * Mathf.Lerp(2f, 6f, t);
+            yield return null;
+        }
+        if (flash) Destroy(flash);
+    }
 
     public bool IsInspectingUnit => inspectingUnit;
 
@@ -116,7 +162,8 @@ public sealed class EntropyLoopHud : MonoBehaviour
             return;
 
         inspectingUnit = true;
-        var artwork = unit.InspectionCard ? unit.InspectionCard.cardImage : unit.InspectionArtwork;
+        var artwork = unit.InspectionCard && unit.InspectionCard.cardImage
+            ? unit.InspectionCard.cardImage : unit.InspectionArtwork;
         cardShade.SetActive(true);
         cardPreview.sprite = artwork;
         cardPreview.gameObject.SetActive(artwork != null);

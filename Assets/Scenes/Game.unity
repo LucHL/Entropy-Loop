@@ -25677,6 +25677,10 @@ MonoBehaviour:
   journalView: {fileID: 1211810099}
   journalCount: {fileID: 1784790512}
   journalEmpty: {fileID: 1992212953}
+  actionAudio: {fileID: 1384006395}
+  drawSound: {fileID: 8300000, guid: b5fb057e0d122b9208868adc0d98aa40, type: 3}
+  battleSound: {fileID: 8300000, guid: 0073fbb7fc6da9814921864a6d385d56, type: 3}
+  impactSound: {fileID: 8300000, guid: 68655fdf51f02b2ad89a1aa38b4b8547, type: 3}
   inspectionPanel: {fileID: 893211006}
   inspectionText: {fileID: 893211002}
   cardPreview: {fileID: 47724034}

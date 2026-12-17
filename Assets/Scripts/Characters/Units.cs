@@ -78,8 +78,29 @@ public class Units : MonoBehaviour
     /* end */
     public bool isAlive = true;
     public UnitsTeam team;
-    public CardData InspectionCard { get; set; }
-    public Sprite InspectionArtwork { get; set; }
+    [SerializeField] CardData defaultInspectionCard;
+    [SerializeField] Sprite defaultInspectionArtwork;
+    CardData deployedCard;
+    Sprite assignedArtwork;
+
+    public CardData InspectionCard
+    {
+        get => deployedCard ? deployedCard : defaultInspectionCard;
+        set => deployedCard = value;
+    }
+
+    public Sprite InspectionArtwork
+    {
+        get => assignedArtwork ? assignedArtwork : defaultInspectionArtwork;
+        set => assignedArtwork = value;
+    }
+    public RuneBonuses Runes { get; private set; }
+
+    public RuneBonuses GetRunes()
+    {
+        if (!Runes) Runes = gameObject.AddComponent<RuneBonuses>();
+        return Runes;
+    }
 
     [Header("Audio")]
     public AudioSource audioSource;
@@ -259,13 +280,15 @@ public class Units : MonoBehaviour
         if (GameManager.instance.displayLineRenderEntityPath)
             UpdatePathVisual();
 
-        if (EntityHasCapacity && capacityPoints >= capacityTriggerMax) {
+        bool runeSmith = InspectionCard && InspectionCard.runeSmith;
+        if ((EntityHasCapacity || runeSmith) && capacityPoints >= capacityTriggerMax) {
             capacityPoints = 0;
 
             BugTracker.Info("'"+name+"' capacity points is full, Capacity() activation.");
             //GameLogManager.Instance.AddLog("'"+name.Split("(")[0] +"' activated Capacity");
 
-            Capacite();
+            if (runeSmith) GetRunes().Cast();
+            else Capacite();
         }
     }
 
@@ -356,7 +379,8 @@ public class Units : MonoBehaviour
 
         Vector3 targetWorldPos = GridToWorldPosition(nextGridPos);
 
-        transform.position = Vector3.MoveTowards(transform.position, targetWorldPos, speed * Time.deltaTime);
+        float moveSpeed = speed + (Runes ? Runes.SpeedBonus : 0f);
+        transform.position = Vector3.MoveTowards(transform.position, targetWorldPos, moveSpeed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, targetWorldPos) < 0.001f) {
             transform.position = targetWorldPos;
