@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using Unity.VisualScripting;
@@ -16,6 +16,9 @@ public enum Strategy {
 public class EnemySpawnAlgo : MonoBehaviour
 {
     public static EnemySpawnAlgo instance;
+
+    [SerializeField] CardData tigerCard;
+    [SerializeField] Sprite crocodileCard;
 
     public int manaMax = 10;
     public int currentMana;
@@ -35,8 +38,10 @@ public class EnemySpawnAlgo : MonoBehaviour
         BugTracker.Info("[EnemySpawnAlgo] Start algo spawn enemy.");
         List<GameObject> allEntities = new();
 
-        allEntities.Add(Resources.Load<GameObject>("CrocodilePrefab"));
-        allEntities.Add(Resources.Load<GameObject>("TigerPrefab"));
+        var crocodilePrefab = Resources.Load<GameObject>("CrocodilePrefab");
+        var tigerPrefab = Resources.Load<GameObject>("TigerPrefab");
+        allEntities.Add(crocodilePrefab);
+        allEntities.Add(tigerPrefab);
         allEntities.Add(Resources.Load<GameObject>("Enemy_tmp"));
         
         currentStrategy = GameManager.instance.currentStrategy;
@@ -64,10 +69,10 @@ public class EnemySpawnAlgo : MonoBehaviour
                 BugTracker.Info("[EnemySpawnAlgo] Entity '"+entity.name+"' add to the spawn list.");
             }
         }
-        IntiateEntity(affordableUnits);
+        IntiateEntity(affordableUnits, tigerPrefab, crocodilePrefab);
     }
 
-    private void IntiateEntity(List<GameObject> entities)
+    private void IntiateEntity(List<GameObject> entities, GameObject tigerPrefab, GameObject crocodilePrefab)
     {
         if (entities.IsUnityNull()) {
             BugTracker.Error("[EnemySpawnAlgo] List of entities is null, failed to spawn entities.");
@@ -83,6 +88,9 @@ public class EnemySpawnAlgo : MonoBehaviour
             }
 
             GameObject entityInstance = Instantiate(e, new Vector3(vector2.x, 2f, vector2.y), Quaternion.identity);
+            var unit = entityInstance.GetComponent<Units>();
+            if (e == crocodilePrefab) unit.InspectionArtwork = crocodileCard;
+            else if (e == tigerPrefab) unit.InspectionCard = tigerCard;
             entityInstance.transform.Rotate(0, 180, 0);
             GameLoopManager.instance.RegisterUnit(entityInstance, false);
 

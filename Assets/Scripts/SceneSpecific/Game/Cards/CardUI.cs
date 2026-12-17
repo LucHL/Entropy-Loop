@@ -28,7 +28,7 @@ public class CardUI : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Right) {
+        if (eventData.button == PointerEventData.InputButton.Right && cardData && cardData.cardImage) {
             if (cardSelected != null) {
                 cardBackground.SetActive(true);
                 cardSelected.gameObject.SetActive(true);
