@@ -70,7 +70,7 @@ public class Units : MonoBehaviour
     protected bool EntityHasCapacity = false;
 
     protected int protectedHits = 0;
-    protected float passifTimer = 0f;
+    protected bool isPassifActivate = false;
 
     public virtual UnitsClass unitsClass => UnitsClass.Dps;
 
@@ -291,6 +291,23 @@ public class Units : MonoBehaviour
         return;
     }
 
+    protected virtual void ResetCapacite()
+    {
+        return;
+    }
+
+    protected virtual void ResetPassif()
+    {
+        return;
+    }
+
+    protected void ResetCapaciteAndPassif()
+    {
+        ResetCapacite();
+        ResetPassif();
+        BugTracker.Info("Capacity and Passif has been reset for '" + name +"' cause of death.");
+    }
+
     protected GameObject FindClosestEntity()
     {
         entities = GameObject.FindGameObjectsWithTag(enemyTag);
@@ -434,15 +451,17 @@ public class Units : MonoBehaviour
 
     /// <summary>
     /// Inflicts damage on the unit.
-    /// INFO: If the damage is negative, the unit will be healed
     /// </summary>
-    /// <param name="damage">If the damage is negative, the unit will be healed</param>
-    public void TakeDamage(float damage, bool tDMG = false) {
+    public void TakeDamage(float damage) {
         if (hpSlider == null)
             BugTracker.Error("'" + gameObject.name + "' has a hpSlider null !");
-        // if true DMG ?
-        if (protectedHits > 0 && damage > 0)
-        {
+
+        if (damage < 0) {
+            BugTracker.Warning("'" + name + "' receive negatif damage: " + damage);
+            damage *= -1;
+        }
+
+        if (protectedHits > 0 && damage > 0) {
             protectedHits--;
             DamagePopupManager.instance.Init(transform, 0);
             BugTracker.Info("'" + name + "' blocked a hit. Remaining: " + protectedHits);
@@ -462,6 +481,33 @@ public class Units : MonoBehaviour
 
         if (hp <= 0)
             Die();
+    }
+
+    public void Heal(float amount) {
+        if (hpSlider == null)
+            BugTracker.Error("'" + gameObject.name + "' has a hpSlider null !");
+
+        if (amount < 0) {
+            BugTracker.Warning("'" + name + "' receive negatif heal: " + amount);
+            amount *= -1;
+        }
+
+        if (amount == 0)
+            return;
+
+        float previousHp = hp;
+        hp = Mathf.Min(hp + amount, totalHealth);
+        float actualHeal = hp - previousHp;
+
+        if (actualHeal > 0f && DamagePopupManager.instance != null) {
+            DamagePopupManager.instance.Init(transform, actualHeal);
+        }
+
+        if (hpSlider != null && totalHealth > 0f) {
+            hpSlider.value = hp / totalHealth;
+        }
+
+        BugTracker.Info("'" + name + "' healed for " + actualHeal + " (HP: " + hp + "/" + totalHealth + ")");
     }
 
     // TrueDmg is a term used when dmg have effect to go through DEF, reduction dmg buff or redirection dmg effect.
@@ -508,6 +554,8 @@ public class Units : MonoBehaviour
         CombatUnitFeedback.Death(this);
         SetAnimationState(AnimationState.Dead);
         gameObject.layer = 6;
+
+        ResetCapaciteAndPassif();
 
         if (deathSound != null) {
             audioSource.PlayOneShot(deathSound);
@@ -567,5 +615,10 @@ public class Units : MonoBehaviour
     {
         backupUnits.position = gameObject.transform.position;
         backupUnits.rotation = gameObject.transform.rotation;
+    }
+
+    private void OnDisable()
+    {
+        ResetCapaciteAndPassif();
     }
 }

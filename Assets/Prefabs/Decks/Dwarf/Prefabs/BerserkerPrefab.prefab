@@ -54,7 +54,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6317609174432581175}
-  - component: {fileID: 1540035363188177903}
+  - component: {fileID: 2847090538216858208}
   - component: {fileID: 6895135250863905532}
   - component: {fileID: 8594983097568216535}
   - component: {fileID: 8740454669791095734}
@@ -83,7 +83,7 @@ Transform:
   - {fileID: 8305320302594372345}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1540035363188177903
+--- !u!114 &2847090538216858208
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92,9 +92,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6774719691583486067}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d05047b60e277a42b073e13c1e892ff, type: 3}
+  m_Script: {fileID: 11500000, guid: ed72cdefeb3630771bb5e83c136eac1d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::Berserker
   instance: {fileID: 0}
   navMeshAgent: {fileID: 6895135250863905532}
   hpBarCanvas: {fileID: 4151159326295130401}
@@ -102,7 +102,7 @@ MonoBehaviour:
   modelPosition: {fileID: 0}
   damagePerAttack: 10
   manaCost: 3
-  totalHealth: 100
+  totalHealth: 0
   hp: 0
   defense: 10
   attackRate: 1
@@ -112,13 +112,15 @@ MonoBehaviour:
   isAlive: 1
   team: 0
   audioSource: {fileID: 7527798960168742340}
-  attackSound: {fileID: 8300000, guid: 63f8dd6ea4153c664aa9b9544002d7d6, type: 3}
-  deathSound: {fileID: 8300000, guid: 0992108b52bb128828e615e1ca4a6bf0, type: 3}
+  attackSound: {fileID: 0}
+  deathSound: {fileID: 0}
   attackEffect: {fileID: 0}
   isGameRunning: 0
-  pathHeightOffset: 2
+  pathHeightOffset: 0.05
   canMoveDiagonally: 0
-  particulCapacite: {fileID: 9017484664307500583, guid: 1245b8d2997d5b34fb1637be70a7eb05, type: 3}
+  capacityDuration: 8
+  attackSpeedMultiplier: 2
+  allowDiagonalTile: 0
 --- !u!195 &6895135250863905532
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -337,6 +339,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Berserker
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: fe3674ebfa280ee4fb0de6ef99109e45, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: a65aa52531445c0d7a562a60ea005e46, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
