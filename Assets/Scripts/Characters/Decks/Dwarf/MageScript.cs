@@ -44,6 +44,7 @@ public class Mage : Dwarf
         totalHealth = 7 * multiplierTotalHp;
         damagePerAttack = 3;
         defense = 4;
+        attackRange = 3;
 
         manaCost = 5;
         team = UnitsTeam.Player;

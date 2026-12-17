@@ -13,17 +13,23 @@ MonoBehaviour:
   m_Name: NatureDeck
   m_EditorClassIdentifier: Assembly-CSharp::DeckData
   deckName: Nature
-  commander: {fileID: 11400000, guid: 89885bbea845189deb29beee015942b2, type: 2}
+  commander: {fileID: 11400000, guid: 49c7ce8f004b7cfbdaddcbe3758bc978, type: 2}
   cards:
   - {fileID: 11400000, guid: 89885bbea845189deb29beee015942b2, type: 2}
-  - {fileID: 11400000, guid: 89885bbea845189deb29beee015942b2, type: 2}
-  - {fileID: 11400000, guid: 89885bbea845189deb29beee015942b2, type: 2}
-  - {fileID: 11400000, guid: 89885bbea845189deb29beee015942b2, type: 2}
+  - {fileID: 11400000, guid: f015191c344672b908109881ee84b4e8, type: 2}
+  - {fileID: 11400000, guid: 49c7ce8f004b7cfbdaddcbe3758bc978, type: 2}
+  - {fileID: 11400000, guid: 3cb45691a6b2eb74c973967e8b045650, type: 2}
   unlockLevel: 4
   showInSelection: 0
   displayName: 
-  category: "VERDENTIA CORROMPUE"
-  grimoireTitle: "L'Herbier du Silence"
-  lore: "Arraché aux ruines de Verdentia après la chute d'Ul'vynyx, ce grimoire lie les bêtes de la jungle que la Corruption a vidées de leur instinct. Boas, crocodiles et dents-de-sabre ne chassent plus pour survivre : ils obéissent désormais à celui qui a su refermer la brèche."
-  deckType: "ATTRITION & POISON"
-  mechanics: "Un deck qui use l'ennemi sur la durée. Le Boa du Vide empoisonne à chaque attaque, jusqu'à 10 charges, et la Dent de Sabres fait saigner sa cible. Le Crocodile du Vide frappe les rangées les plus éloignées, tandis qu'Ul'vynyx invoque deux copies de lui-même pour submerger le terrain."
+  category: VERDENTIA CORROMPUE
+  grimoireTitle: L'Herbier du Silence
+  lore: "Arrach\xE9 aux ruines de Verdentia apr\xE8s la chute d'Ul'vynyx, ce grimoire
+    lie les b\xEAtes de la jungle que la Corruption a vid\xE9es de leur instinct.
+    Boas, crocodiles et dents-de-sabre ne chassent plus pour survivre : ils ob\xE9issent
+    d\xE9sormais \xE0 celui qui a su refermer la br\xE8che."
+  deckType: ATTRITION & POISON
+  mechanics: "Un deck qui use l'ennemi sur la dur\xE9e. Le Boa du Vide empoisonne
+    \xE0 chaque attaque, jusqu'\xE0 10 charges, et la Dent de Sabres fait saigner
+    sa cible. Le Crocodile du Vide frappe les rang\xE9es les plus \xE9loign\xE9es,
+    tandis qu'Ul'vynyx invoque deux copies de lui-m\xEAme pour submerger le terrain."

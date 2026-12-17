@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Tiger : Units
+public class Tiger : Nature
 {
     public override UnitsClass unitsClass => UnitsClass.Dps;
 
