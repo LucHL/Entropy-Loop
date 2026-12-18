@@ -19,7 +19,7 @@ public class DeckPreview : MonoBehaviour
     {
         TextMeshProUGUI text = GetComponentInChildren<TextMeshProUGUI>();
         if (deck.unlockLevel > GameManager.instance.maxLevelFinish) {
-            text.text = "unlock level " + deck.unlockLevel.ToString();
+            text.text = "Débloqué au niveau " + deck.unlockLevel.ToString();
             selectButton.interactable = false;
         } else
             text.gameObject.SetActive(false);

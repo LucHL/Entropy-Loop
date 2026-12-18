@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6238a96c613d7fa43b0816324de0fb82, type: 3}
+  m_Name: BossDeck
+  m_EditorClassIdentifier: Assembly-CSharp::DeckData
+  deckName: Boss
+  commander: {fileID: 11400000, guid: a46c34c7b9a3125ab87d23294ef8db3e, type: 2}
+  cards:
+  - {fileID: 11400000, guid: a46c34c7b9a3125ab87d23294ef8db3e, type: 2}
+  unlockLevel: 0
+  showInSelection: 0
+  displayName: 
+  category: "N\xC9ANT & ENTROPIE"
+  grimoireTitle: "Le Codex des Effondr\xE9s"
+  lore: "Ce grimoire n'a pas d'auteur : il s'est \xE9crit seul, page apr\xE8s page,
+    \xE0 mesure que des \xC9clips\xE9s succombaient \xE0 l'appel du Void. Thal'Zek
+    fut le premier des Effondr\xE9s. Ceux qui le suivent ne connaissent plus la peur
+    ni la douleur, seulement le vide qui les pousse \xE0 se relever encore."
+  deckType: "R\xC9SURRECTION N\xC9ANTIQUE"
+  mechanics: "Vos unit\xE9s vaincues entrent en Repos N\xE9antique avant de revenir
+    au combat. Le Canaliseur d'Entropie soigne et raccourcit ce repos, la Sentinelle
+    du Vide revient plus vite et l'\xC9clipseur du N\xE9ant explose \xE0 son retour.
+    Mais tout repose sur Thal'Zek : s'il tombe, vos unit\xE9s perdent leurs PV et
+    ne peuvent plus se relever."

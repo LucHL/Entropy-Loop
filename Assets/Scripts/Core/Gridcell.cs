@@ -62,7 +62,7 @@ public class GridCell : MonoBehaviour
             card.GetComponent<HandSlot>().ClearSlot();
             GameLoopManager.instance.DeselectCard();
         } else {
-            FloatingTextManager.instance.Show("No card selected");
+            FloatingTextManager.instance.Show("Aucune carte sélectionnée");
         }
     }
 
@@ -109,6 +109,7 @@ public class GridCell : MonoBehaviour
                 spawnedUnit = Instantiate(unitPrefab, Vector3.Scale(transform.position, new(1f, 1f, 1f)), Quaternion.identity);
                 spawnedUnit.GetComponentInChildren<EntityTeam>().ChangeTeam(UnitsTeam.Player);
 
+                spawnedUnit.GetComponent<Units>().InspectionCard = GameLoopManager.instance.selectedCard.cardData;
                 GameLoopManager.instance.RegisterUnit(spawnedUnit, true);
 
                 BugTracker.Info("Unit '"+unitPrefab.name+"' spawned.");

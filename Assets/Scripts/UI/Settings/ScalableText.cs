@@ -1,36 +1,10 @@
 using UnityEngine;
 using TMPro;
 
+// Ancien marqueur "ce texte suit la taille d'accessibilité".
+// L'AccessibilityManager met maintenant à l'échelle tous les textes du jeu : ce composant ne fait plus rien
+// (le garder évite des scripts manquants sur les objets qui le portent ; il peut être retiré).
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class ScalableText : MonoBehaviour
 {
-    private TextMeshProUGUI text;
-    private float baseFontSize;
-
-    void Awake()
-    {
-        text = GetComponent<TextMeshProUGUI>();
-        baseFontSize = text.fontSize;
-    }
-
-    void Start()
-    {
-        if (AccessibilityManager.Instance != null)
-        {
-            ApplyScale(AccessibilityManager.Instance.FontScale);
-            AccessibilityManager.Instance.OnFontScaleChanged += ApplyScale;
-        }
-    }
-
-    void OnDestroy()
-    {
-        if (AccessibilityManager.Instance != null)
-            AccessibilityManager.Instance.OnFontScaleChanged -= ApplyScale;
-    }
-
-    void ApplyScale(float scale)
-    {
-        if (text != null)
-            text.fontSize = baseFontSize * scale;
-    }
 }

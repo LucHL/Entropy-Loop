@@ -322,7 +322,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: GAMEPLAY
+  m_text: JEU
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b146bfa0ee0055e49ad11357b5c3e8b6, type: 2}
   m_sharedMaterial: {fileID: -916695844566524762, guid: b146bfa0ee0055e49ad11357b5c3e8b6, type: 2}

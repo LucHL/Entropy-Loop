@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -17,10 +18,15 @@ public class GameLoopManager : MonoBehaviour
     public CardUI selectedCard;
     public ManaManager manaManager;
     [SerializeField] GameObject settings;
+    [Tooltip("Icône du bouton qui ferme les paramètres (la même que dans le menu)")]
+    [SerializeField] Sprite settingsCloseIcon;
+    private Button settingsCloseButton;
+
+    [Header("Deck & Mana manager")]
+    [SerializeField] TextMeshProUGUI currentLevelInfo;
 
     public bool isGameRunning = false;
     public List<GameObject> playerUnits = new();
-    private List<CardData> playerCardData = new();
     private List<GameObject> enemyUnits = new();
 
     void Awake()
@@ -49,11 +55,13 @@ public class GameLoopManager : MonoBehaviour
         //     BugTracker.Info("[GameLoopManager] Generation MAP Phase set to: '3'");
         // }
 
+        currentLevelInfo.text = "Niveau " + currentLevel;
+
         VoidMapGeneratorGPU.instance.SetSeed(VoidMapGeneratorGPU.instance.seed + GameManager.instance.currentLevelData.currentlevel);
 
         LevelInformationFadeTextManager.instance.DisplayTextWithFade(
             currentLevel.ToString(),
-            GameManager.instance.currentLevelData.spawnAlgo.difficulty
+            SpawnAlgoData.DifficultyLabel(GameManager.instance.currentLevelData.spawnAlgo.difficulty)
         );
 
         if (GameModeManager.selectedDeck == null)
@@ -68,32 +76,53 @@ public class GameLoopManager : MonoBehaviour
         GameManager.instance.PauseGame();
         settings.SetActive(true);
         settings.transform.SetAsLastSibling();
+        EnsureSettingsCloseButton();
+    }
+
+    public void CloseSettings()
+    {
+        if (!settings || !GameManager.instance) return;
+        GameManager.instance.ResumeGame();
+        settings.SetActive(false);
+    }
+
+    // Dans le menu, la croix de fermeture est ajoutée dans la scène. En jeu, on la crée
+    // au même endroit pour pouvoir fermer les paramètres sans la touche Échap.
+    void EnsureSettingsCloseButton()
+    {
+        if (settingsCloseButton) {
+            settingsCloseButton.transform.SetAsLastSibling();
+            return;
+        }
+
+        var go = new GameObject("Close Settings", typeof(RectTransform), typeof(Image), typeof(Button));
+        go.layer = settings.layer;
+        go.tag = "BlockClick";
+        var rect = (RectTransform)go.transform;
+        rect.SetParent(settings.transform, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+        rect.anchoredPosition = new Vector2(826.9f, 416f);
+        rect.sizeDelta = new Vector2(100f, 100f);
+
+        var image = go.GetComponent<Image>();
+        image.sprite = settingsCloseIcon;
+        image.preserveAspect = true;
+        if (!settingsCloseIcon) image.color = new Color(1f, 1f, 1f, 0f);
+
+        settingsCloseButton = go.GetComponent<Button>();
+        settingsCloseButton.targetGraphic = image;
+        settingsCloseButton.onClick.AddListener(CloseSettings);
+        rect.SetAsLastSibling();
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) {
+        var hud = GetComponent<EntropyLoopHud>();
+        if (Input.GetKeyDown(KeyCode.Escape) && !(hud && hud.IsInspectingUnit)) {
             if (GameManager.instance.isPaused) {
-                GameManager.instance.ResumeGame();
-                settings.SetActive(false);
+                CloseSettings();
             } else {
                 OpenSettings();
-            }
-        }
-
-        if (isGameRunning)
-            return;
-
-        if (Input.GetMouseButtonDown(1)) { // right click
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-
-            if (Physics.Raycast(ray, out RaycastHit hit)) {
-                GameObject clickedObject = hit.collider.gameObject;
-
-                if (clickedObject.GetComponentInChildren<EntityTeam>() != null
-                && clickedObject.GetComponentInChildren<EntityTeam>().CompareTag("Champion")) {
-                    RemoveUnit(clickedObject);
-                }
             }
         }
     }
@@ -108,17 +137,9 @@ public class GameLoopManager : MonoBehaviour
         BugTracker.Info("New entity add in the list: '" + unit.name + "'.");
     }
 
-    private void RemoveUnit(GameObject unit)
+    public void RemoveUnit(GameObject unit)
     {
-        CardData card = null;
-        foreach (CardData cardData in playerCardData) {
-            if (cardData != null && cardData.unitPrefab != null) {
-                if (unit.name.StartsWith(cardData.unitPrefab.name)) {
-                    card = cardData;
-                    break;
-                }
-            }
-        }
+        var card = unit.GetComponent<Units>().InspectionCard;
 
         if (playerUnits.Contains(unit)) {
             playerUnits.Remove(unit);
@@ -127,7 +148,6 @@ public class GameLoopManager : MonoBehaviour
 
             BugTracker.Info("'" + unit.name + "' has been remove from the playerUnits list.");
             DeckManager.instance.AddCardInDeck(card);
-            playerCardData.Remove(card);
             return;
         }
         if (enemyUnits.Contains(unit)) {
@@ -135,7 +155,6 @@ public class GameLoopManager : MonoBehaviour
             Destroy(unit);
 
             BugTracker.Info("'" + unit.name + "' has been remove from the enemyUnits list.");
-            playerCardData.Remove(card);
             return;
         }
     }
@@ -159,9 +178,9 @@ public class GameLoopManager : MonoBehaviour
         buttonNextOrRestart.onClick.RemoveListener(GameManager.instance.SetNextLevel);
         buttonNextOrRestart.onClick.RemoveListener(RestartGame);
         if (isPlayerVictorious) {
-            popupEndGame.GetComponentInChildren<TextMeshProUGUI>().text = "You win";
+            popupEndGame.GetComponentInChildren<TextMeshProUGUI>().text = "Victoire";
 
-            buttonNextOrRestart.GetComponentInChildren<TextMeshProUGUI>().text = "Next";
+            buttonNextOrRestart.GetComponentInChildren<TextMeshProUGUI>().text = "Suivant";
             buttonNextOrRestart.onClick.AddListener(GameManager.instance.SetNextLevel);
             GetComponent<EntropyLoopHud>()?.ShowResult(true);
             return;
@@ -263,8 +282,6 @@ public class GameLoopManager : MonoBehaviour
 
     public GameObject GetSelectedUnitPrefab()
     {
-        playerCardData.Add(selectedCard.cardData);
-
         return selectedCard != null ? selectedCard.cardData.unitPrefab : null;
     }
 }

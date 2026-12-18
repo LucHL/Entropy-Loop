@@ -12,7 +12,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [0],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [3],
             "difficulty": "easy"
         }
@@ -29,14 +29,14 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [0],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [3],
             "difficulty": "easy"
         }
     },
     {
         "currentlevel": 3,
-        "chaptersBeforeGame": "",
+        "chaptersBeforeGame": "Chapter1/chpt1-2",
         "chaptersAfterGame": "",
         "panelDetail": {
             "levelTitle": "Sentiers de Cendre",
@@ -46,14 +46,14 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [1],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [6],
             "difficulty": "easy"
         }
     },
     {
         "currentlevel": 4,
-        "chaptersBeforeGame": "",
+        "chaptersBeforeGame": "Chapter1/chpt1-3",
         "chaptersAfterGame": "",
         "panelDetail": {
             "levelTitle": "Le Bourdonnement",
@@ -63,14 +63,14 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [9],
             "difficulty": "medium"
         }
     },
     {
         "currentlevel": 5,
-        "chaptersBeforeGame": "",
+        "chaptersBeforeGame": "Chapter1/chpt1-4",
         "chaptersAfterGame": "",
         "panelDetail": {
             "levelTitle": "Racines Creuses",
@@ -80,7 +80,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3, 3],
-            "deck": ["", ""],
+            "deck": ["NatureDeck", "NatureDeck"],
             "manaCost": [12, 12],
             "difficulty": "medium"
         }
@@ -97,7 +97,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [12],
             "difficulty": "hard"
         }
@@ -114,7 +114,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [21],
             "difficulty": "hard"
         }
@@ -131,7 +131,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -148,25 +148,25 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
     },
     {
         "currentlevel": 10,
-        "chaptersBeforeGame": "",
+        "chaptersBeforeGame": "Chapter1/chpt1-5",
         "chaptersAfterGame": "",
         "panelDetail": {
             "levelTitle": "Le Seuil de la Reine",
             "levelDescription": "L’approche de son territoire",
-            "totalPhases": 1,
+            "totalPhases": 2,
             "levelZone": "foret"
         },
         "spawnAlgo": {
-            "spawnStartegy": [3],
-            "deck": [""],
-            "manaCost": [24],
+            "spawnStartegy": [3, 2],
+            "deck": ["NatureDeck", "BossDeck"],
+            "manaCost": [24, 10],
             "difficulty": "hard"
         }
     },
@@ -182,7 +182,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -199,7 +199,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -216,7 +216,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -233,7 +233,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -250,7 +250,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -267,7 +267,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -284,7 +284,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -301,7 +301,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -318,7 +318,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }
@@ -334,9 +334,9 @@
             "levelZone": "marais"
         },
         "spawnAlgo": {
-            "spawnStartegy": [3],
-            "deck": [""],
-            "manaCost": [24],
+            "spawnStartegy": [2],
+            "deck": ["BossDeck"],
+            "manaCost": [20],
             "difficulty": "hard"
         }
     },
@@ -352,7 +352,7 @@
         },
         "spawnAlgo": {
             "spawnStartegy": [3],
-            "deck": [""],
+            "deck": ["NatureDeck"],
             "manaCost": [24],
             "difficulty": "hard"
         }

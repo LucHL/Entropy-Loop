@@ -70,7 +70,7 @@ public class Units : MonoBehaviour
     protected bool EntityHasCapacity = false;
 
     protected int protectedHits = 0;
-    protected float passifTimer = 0f;
+    protected bool isPassifActivate = false;
 
     public virtual UnitsClass unitsClass => UnitsClass.Dps;
 
@@ -78,6 +78,15 @@ public class Units : MonoBehaviour
     /* end */
     public bool isAlive = true;
     public UnitsTeam team;
+    [SerializeField] CardData defaultInspectionCard;
+    CardData assignedInspectionCard;
+
+    public CardData InspectionCard
+    {
+        get => assignedInspectionCard ? assignedInspectionCard : defaultInspectionCard;
+        set => assignedInspectionCard = value;
+    }
+    public Sprite InspectionArtwork { get; set; }
 
     [Header("Audio")]
     public AudioSource audioSource;
@@ -180,15 +189,32 @@ public class Units : MonoBehaviour
 
     public void ResetUnit()
     {
-        gameObject.SetActive(true);
+        StopAllCoroutines();
 
+        gameObject.SetActive(true);
         gameObject.layer = 0;
         isAlive = true;
-        hpSlider.value = totalHealth;
+
+        hp = totalHealth;
+        if (hpSlider != null) {
+            hpSlider.value = totalHealth > 0f ? 1f : 0f;
+        }
+
         gameObject.transform.SetPositionAndRotation(backupUnits.position, backupUnits.rotation);
-        unitsRigidbody.isKinematic = true;
+        if (unitsRigidbody != null) {
+            unitsRigidbody.isKinematic = true;
+        }
 
         target = null;
+        targetUnitsComponent = null;
+        currentAnimationState = AnimationState.Idle;
+
+        if (animator != null) {
+            animator.ResetTrigger("Die");
+            animator.Rebind();
+            animator.Update(0f);
+        }
+
         BugTracker.Info("Entity '" + gameObject.name + "' has been reset.");
         Start();
     }
@@ -274,11 +300,19 @@ public class Units : MonoBehaviour
 
         currentAnimationState = newState;
 
-        animator.SetBool("IsIdle", newState == AnimationState.Idle);
-        animator.SetBool("IsMoving", newState == AnimationState.Moving);
-        animator.SetBool("IsAttacking", newState == AnimationState.Attacking);
-        if (newState == AnimationState.Dead)
-            animator.SetTrigger("Die");
+        if (animator != null) {
+            if (newState != AnimationState.Dead) {
+                animator.ResetTrigger("Die");
+            }
+
+            animator.SetBool("IsIdle", newState == AnimationState.Idle);
+            animator.SetBool("IsMoving", newState == AnimationState.Moving);
+            animator.SetBool("IsAttacking", newState == AnimationState.Attacking);
+
+            if (newState == AnimationState.Dead) {
+                animator.SetTrigger("Die");
+            }
+        }
     }
 
     protected virtual void Capacite()
@@ -289,6 +323,23 @@ public class Units : MonoBehaviour
     protected virtual void Passif()
     {
         return;
+    }
+
+    protected virtual void ResetCapacite()
+    {
+        return;
+    }
+
+    protected virtual void ResetPassif()
+    {
+        return;
+    }
+
+    protected void ResetCapaciteAndPassif()
+    {
+        ResetCapacite();
+        ResetPassif();
+        BugTracker.Info("Capacity and Passif has been reset for '" + name +"' cause of death.");
     }
 
     protected GameObject FindClosestEntity()
@@ -434,15 +485,17 @@ public class Units : MonoBehaviour
 
     /// <summary>
     /// Inflicts damage on the unit.
-    /// INFO: If the damage is negative, the unit will be healed
     /// </summary>
-    /// <param name="damage">If the damage is negative, the unit will be healed</param>
-    public void TakeDamage(float damage, bool tDMG = false) {
+    public void TakeDamage(float damage) {
         if (hpSlider == null)
             BugTracker.Error("'" + gameObject.name + "' has a hpSlider null !");
-        // if true DMG ?
-        if (protectedHits > 0 && damage > 0)
-        {
+
+        if (damage < 0) {
+            BugTracker.Warning("'" + name + "' receive negatif damage: " + damage);
+            damage *= -1;
+        }
+
+        if (protectedHits > 0 && damage > 0) {
             protectedHits--;
             DamagePopupManager.instance.Init(transform, 0);
             BugTracker.Info("'" + name + "' blocked a hit. Remaining: " + protectedHits);
@@ -464,6 +517,33 @@ public class Units : MonoBehaviour
             Die();
     }
 
+    public void Heal(float amount) {
+        if (hpSlider == null)
+            BugTracker.Error("'" + gameObject.name + "' has a hpSlider null !");
+
+        if (amount < 0) {
+            BugTracker.Warning("'" + name + "' receive negatif heal: " + amount);
+            amount *= -1;
+        }
+
+        if (amount == 0)
+            return;
+
+        float previousHp = hp;
+        hp = Mathf.Min(hp + amount, totalHealth);
+        float actualHeal = hp - previousHp;
+
+        if (actualHeal > 0f && DamagePopupManager.instance != null) {
+            DamagePopupManager.instance.Init(transform, actualHeal);
+        }
+
+        if (hpSlider != null && totalHealth > 0f) {
+            hpSlider.value = hp / totalHealth;
+        }
+
+        BugTracker.Info("'" + name + "' healed for " + actualHeal + " (HP: " + hp + "/" + totalHealth + ")");
+    }
+
     // TrueDmg is a term used when dmg have effect to go through DEF, reduction dmg buff or redirection dmg effect.
     // TrueDmg apply dmg directly on target attacked unit HP.
     public void TakeTrueDMG(float damage)
@@ -483,20 +563,37 @@ public class Units : MonoBehaviour
 
     public virtual void Attack()
     {
-        if (target == null)
+        if (!CanAttack())
             return;
 
-        GainCapacityPoints(damagePerAttack * 3); //rework forumla for the amount of point earned
+        OnBeforeAttack();
+        ExecuteAttackDamage();
+        OnAfterAttack();
+    }
 
-        target.GetComponent<Units>().TakeDamage(damagePerAttack);
+    protected virtual bool CanAttack()
+    {
+        return target != null;
+    }
+
+    protected virtual void OnBeforeAttack()
+    {
+        GainCapacityPoints(damagePerAttack * 3);
         PlaySound(attackSound);
+    }
 
-        BugTracker.Info("Entity '" + gameObject.name + "' attack '"+ target.name + "' and deal " + damagePerAttack + " damage. (hp: "+target.GetComponent<Units>().hp+"/"+target.GetComponent<Units>().totalHealth+").");
-        // if (attackEffect != null)
-        // {
-        //     GameObject effect = Instantiate(attackEffect, target.transform.position + new Vector3(0, 10, 0), Quaternion.identity);
-        //     Destroy(effect, 2f);
-        // }
+    protected virtual void ExecuteAttackDamage()
+    {
+        Units targetUnit = targetUnitsComponent != null ? targetUnitsComponent : target.GetComponent<Units>();
+        if (targetUnit == null)
+            return;
+
+        targetUnit.TakeDamage(damagePerAttack);
+        BugTracker.Info($"Entity '{gameObject.name}' attack '{target.name}' and deal {damagePerAttack} damage. (hp: {targetUnit.hp}/{targetUnit.totalHealth}).");
+    }
+
+    protected virtual void OnAfterAttack()
+    {
     }
 
     public void Die()
@@ -508,6 +605,8 @@ public class Units : MonoBehaviour
         CombatUnitFeedback.Death(this);
         SetAnimationState(AnimationState.Dead);
         gameObject.layer = 6;
+
+        ResetCapaciteAndPassif();
 
         if (deathSound != null) {
             audioSource.PlayOneShot(deathSound);
@@ -567,5 +666,10 @@ public class Units : MonoBehaviour
     {
         backupUnits.position = gameObject.transform.position;
         backupUnits.rotation = gameObject.transform.rotation;
+    }
+
+    private void OnDisable()
+    {
+        ResetCapaciteAndPassif();
     }
 }

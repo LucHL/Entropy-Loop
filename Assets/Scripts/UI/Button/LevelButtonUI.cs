@@ -6,6 +6,8 @@ using System;
 public class LevelButtonUI : MonoBehaviour
 {
     public TextMeshProUGUI levelText;
+    [Tooltip("Plaque sous l'île : numéro, \"Niveau N\", coche si terminé, cadenas si verrouillé.")]
+    public LevelButtonSkin plate;
 
     private LevelData levelData;
     private Action<LevelData> onClickCallback;
@@ -24,15 +26,29 @@ public class LevelButtonUI : MonoBehaviour
         levelData = data;
         onClickCallback = callback;
 
-        levelText.text = "Level " + levelData.currentlevel.ToString();
+        int level = levelData.currentlevel;
+        int finished = GameManager.instance.maxLevelFinish;
+        bool completed = level <= finished;
+        bool locked = level > finished + 1;
 
-        if (levelData.currentlevel <= GameManager.instance.maxLevelFinish)
+        levelText.text = "Niveau " + level;
+
+        if (completed)
             levelText.color = new Color32(81, 255, 0, 255);
 
-        if (levelData.currentlevel == GameManager.instance.maxLevelReach)
+        if (level == GameManager.instance.maxLevelReach)
             levelText.color = new Color32(159, 76, 221, 255);
 
-        if (levelData.currentlevel > GameManager.instance.maxLevelFinish + 1)
+        if (plate != null) {
+            plate.SetTexts(level.ToString(), "Niveau " + level);
+            plate.SetState(
+                completed ? LevelButtonSkin.LevelState.Completed
+                    : locked ? LevelButtonSkin.LevelState.Locked
+                    : LevelButtonSkin.LevelState.Available,
+                current: level == finished + 1);
+        }
+
+        if (locked)
             GetComponent<Button>().interactable = false;
     }
 

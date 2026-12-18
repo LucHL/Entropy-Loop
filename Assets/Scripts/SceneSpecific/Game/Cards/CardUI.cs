@@ -28,7 +28,7 @@ public class CardUI : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Right) {
+        if (eventData.button == PointerEventData.InputButton.Right && cardData && cardData.cardImage) {
             if (cardSelected != null) {
                 cardBackground.SetActive(true);
                 cardSelected.gameObject.SetActive(true);
@@ -48,7 +48,7 @@ public class CardUI : MonoBehaviour, IPointerClickHandler
         if (GameLoopManager.instance != null && cardData != null) {
             ManaManager mana = GameLoopManager.instance.manaManager;
             if (!mana.HasEnoughMana(cardData.manaCost)) {
-                FloatingTextManager.instance.Show("Not enough mana");
+                FloatingTextManager.instance.Show("Pas assez de mana");
                 return;
             }
             GameLoopManager.instance.SetSelectedCard(this);

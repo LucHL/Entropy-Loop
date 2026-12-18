@@ -1,10 +1,25 @@
 {
     "dialogues": [
     {
-        "backgroundName": "bg_city",
-        "charLeftImg": "King_blue_laughing_final",
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
         "charRightImg": "",
-        "speakerName": "Roi",
-        "text": "J'ai gagné"
+        "speakerName": "Narrateur",
+        "text": "Keronas s'imerge plus profondément dans Verdantia. Mais plus il avance dans ces terres plus le silence semble lourd et insoutenable."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "Keronas/Keronas_idle",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "Les quelques forme de vie que Keronas trouve semble malade ou infecté par un mal inconnue."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "Keronas/Keronas_idle",
+        "charRightImg": "",
+        "speakerName": "Keronas",
+        "text": "Nous devons trouver la source de tous ça."
     }
-]}
+    ]
+}

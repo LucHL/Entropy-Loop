@@ -100,9 +100,6 @@ MonoBehaviour:
   hpBarCanvas: {fileID: 4151159326295130401}
   hpSlider: {fileID: 4158521075186691887}
   modelPosition: {fileID: 0}
-  canMoveDiagonally: 0
-  ticksPerMove: 1
-  pathHeightOffset: 2
   damagePerAttack: 10
   manaCost: 3
   totalHealth: 100
@@ -114,11 +111,14 @@ MonoBehaviour:
   attackAnimDuration: 1
   isAlive: 1
   team: 0
+  defaultInspectionCard: {fileID: 11400000, guid: 3d7d8ad50ee37f44d842004b47d61ec6, type: 2}
   audioSource: {fileID: 7527798960168742340}
   attackSound: {fileID: 8300000, guid: 63f8dd6ea4153c664aa9b9544002d7d6, type: 3}
   deathSound: {fileID: 8300000, guid: 0992108b52bb128828e615e1ca4a6bf0, type: 3}
   attackEffect: {fileID: 0}
   isGameRunning: 0
+  pathHeightOffset: 2
+  canMoveDiagonally: 0
   particulCapacite: {fileID: 9017484664307500583, guid: 1245b8d2997d5b34fb1637be70a7eb05, type: 3}
 --- !u!195 &6895135250863905532
 NavMeshAgent:
@@ -188,8 +188,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.131174, y: 19.075188, z: 8.975735}
-  m_Center: {x: -0.12542725, y: 9.548328, z: 0.26562393}
+  m_Size: {x: 6, y: 20, z: 7}
+  m_Center: {x: 0.3, y: 10, z: 0.3}
 --- !u!1001 &2393774536976163105
 PrefabInstance:
   m_ObjectHideFlags: 0

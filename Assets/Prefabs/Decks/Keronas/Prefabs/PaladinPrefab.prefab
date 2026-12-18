@@ -111,11 +111,14 @@ MonoBehaviour:
   attackAnimDuration: 1
   isAlive: 1
   team: 0
+  defaultInspectionCard: {fileID: 11400000, guid: db1f706fb2249ff4097177ce349ce745, type: 2}
   audioSource: {fileID: 7527798960168742340}
   attackSound: {fileID: 8300000, guid: 63f8dd6ea4153c664aa9b9544002d7d6, type: 3}
   deathSound: {fileID: 8300000, guid: 0992108b52bb128828e615e1ca4a6bf0, type: 3}
   attackEffect: {fileID: 0}
   isGameRunning: 0
+  pathHeightOffset: 0.05
+  canMoveDiagonally: 0
   protectionCooldown: 12
   protectionHits: 4
 --- !u!195 &6895135250863905532
@@ -186,8 +189,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.131174, y: 19.075188, z: 8.975735}
-  m_Center: {x: -0.12542725, y: 9.548328, z: 0.26562393}
+  m_Size: {x: 6, y: 20, z: 7}
+  m_Center: {x: 0.3, y: 10, z: 0.3}
 --- !u!1001 &2554002440254765936
 PrefabInstance:
   m_ObjectHideFlags: 0

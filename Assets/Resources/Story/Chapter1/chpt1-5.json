@@ -1,0 +1,53 @@
+{
+    "dialogues": [
+    {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "Le corps d'Ul'vynyx se désagrège en poussière violette. Le silence retombe sur la jungle de Verdentia."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "Keronas/Keronas_idle",
+        "charRightImg": "",
+        "speakerName": "Keronas",
+        "text": "Verdentia va enfin pouvoir respirer.."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "Keronas/Keronas_idle",
+        "charRightImg": "",
+        "speakerName": "Keronas",
+        "text": "On va installer le campement. On a tous mérité de souffler un coup."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "Malgré que Keronas soit marqué par les combats il décide de prendre le premier tour de garde."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "Le silence de la nuit accompagné des crépitements du feu fut brutalement intérompu par un souffle ressemble plus a une aspiration."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "Keronas vient regarder en direction de cette aspiration et sous ses yeux...Une brèche, une déchirure de l'espace..ça signifie qu'une chose. Un trou de ver du Void !"
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "Tout le monde en formation ! La vrai menace est la !"
+    }
+    ]
+}
