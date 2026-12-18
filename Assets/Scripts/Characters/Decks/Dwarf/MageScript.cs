@@ -178,9 +178,6 @@ public class Mage : Dwarf
         if (!isPassifActivate && buffedDwarves.Count == 0)
             return;
 
-        if (GameLogManager.Instance != null)
-            GameLogManager.Instance.AddLog("Mage reset 'Passif'");
-
         ClearPassiveBuffs();
         isPassifActivate = false;
     }
@@ -321,16 +318,11 @@ public class Mage : Dwarf
                     break;
 
                 case RandomBuffType.RegenHpPerSecond:
-                    // Le soin déjà appliqué reste acquis
                     break;
             }
         }
 
         activeCapacityBuffs.Clear();
         isCapacityActive = false;
-
-        if (GameLogManager.Instance != null) {
-            GameLogManager.Instance.AddLog("Mage reset 'Capacity'");
-        }
     }
 }

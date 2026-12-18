@@ -111,6 +111,7 @@ MonoBehaviour:
   attackAnimDuration: 1
   isAlive: 1
   team: 0
+  defaultInspectionCard: {fileID: 11400000, guid: edddb6d4e5e3fa9c78723f6169d8400e, type: 2}
   audioSource: {fileID: 0}
   attackSound: {fileID: 0}
   deathSound: {fileID: 0}
@@ -118,11 +119,6 @@ MonoBehaviour:
   isGameRunning: 0
   pathHeightOffset: 0.05
   canMoveDiagonally: 0
-  fireballEffect: {fileID: 3438277244574041817, guid: 6fec832863289f04a854167bc2650d9b, type: 3}
-  buffEffect: {fileID: 7155335147208632822, guid: 97c43495f80a3244fad1301dfafbe252, type: 3}
-  fireballSound: {fileID: 8300000, guid: 0073fbb7fc6da9814921864a6d385d56, type: 3}
-  buffSound: {fileID: 8300000, guid: b5fb057e0d122b9208868adc0d98aa40, type: 3}
-  sfxMixer: {fileID: -9151300098422719518, guid: c8997603e7eeb33188c2afc31233ba84, type: 2}
   passiveAttackSpeedBonus: 0.5
   allowDiagonalTile: 0
   capacityDuration: 15
@@ -130,7 +126,11 @@ MonoBehaviour:
   bonusDefense: 3
   healPerSecond: 3
   bonusAttackRate: 1.5
-  defaultInspectionCard: {fileID: 11400000, guid: edddb6d4e5e3fa9c78723f6169d8400e, type: 2}
+  fireballEffect: {fileID: 3438277244574041817, guid: 6fec832863289f04a854167bc2650d9b, type: 3}
+  buffEffect: {fileID: 7155335147208632822, guid: 97c43495f80a3244fad1301dfafbe252, type: 3}
+  fireballSound: {fileID: 8300000, guid: 0073fbb7fc6da9814921864a6d385d56, type: 3}
+  buffSound: {fileID: 8300000, guid: b5fb057e0d122b9208868adc0d98aa40, type: 3}
+  sfxMixer: {fileID: -9151300098422719518, guid: c8997603e7eeb33188c2afc31233ba84, type: 2}
 --- !u!195 &6895135250863905532
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -199,8 +199,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.131174, y: 19.075188, z: 8.975735}
-  m_Center: {x: -0.12542725, y: 9.548328, z: 0.26562393}
+  m_Size: {x: 6, y: 20, z: 7}
+  m_Center: {x: 0.3, y: 10, z: 0.3}
 --- !u!1001 &129458343071910
 PrefabInstance:
   m_ObjectHideFlags: 0

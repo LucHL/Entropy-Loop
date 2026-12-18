@@ -111,6 +111,7 @@ MonoBehaviour:
   attackAnimDuration: 1
   isAlive: 1
   team: 0
+  defaultInspectionCard: {fileID: 11400000, guid: 608bf5131248a516bb9ead77eb81f8db, type: 2}
   audioSource: {fileID: 0}
   attackSound: {fileID: 0}
   deathSound: {fileID: 0}
@@ -122,7 +123,6 @@ MonoBehaviour:
   allowDiagonalTile: 0
   shieldAmount: 15
   shieldDuration: 8
-  defaultInspectionCard: {fileID: 11400000, guid: 608bf5131248a516bb9ead77eb81f8db, type: 2}
 --- !u!195 &6895135250863905532
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -191,8 +191,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.131174, y: 19.075188, z: 8.975735}
-  m_Center: {x: -0.12542725, y: 9.548328, z: 0.26562393}
+  m_Size: {x: 6, y: 20, z: 7}
+  m_Center: {x: 0.3, y: 10, z: 0.3}
 --- !u!1001 &2554002440254765936
 PrefabInstance:
   m_ObjectHideFlags: 0

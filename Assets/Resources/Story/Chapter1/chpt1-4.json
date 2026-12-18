@@ -1,0 +1,18 @@
+{
+    "dialogues": [
+    {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "Malgré les victoires consécutives de l'unité de Keronas. Les blessures et la fatigue commence à peser."
+    },
+    {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "Keronas/Keronas_idle",
+        "charRightImg": "",
+        "speakerName": "Keronas",
+        "text": "Pansez vos blessures et prenez une pause. On est encore loin d'avoir fini."
+    }
+    ]
+}

@@ -563,20 +563,37 @@ public class Units : MonoBehaviour
 
     public virtual void Attack()
     {
-        if (target == null)
+        if (!CanAttack())
             return;
 
-        GainCapacityPoints(damagePerAttack * 3); //rework forumla for the amount of point earned
+        OnBeforeAttack();
+        ExecuteAttackDamage();
+        OnAfterAttack();
+    }
 
-        target.GetComponent<Units>().TakeDamage(damagePerAttack);
+    protected virtual bool CanAttack()
+    {
+        return target != null;
+    }
+
+    protected virtual void OnBeforeAttack()
+    {
+        GainCapacityPoints(damagePerAttack * 3);
         PlaySound(attackSound);
+    }
 
-        BugTracker.Info("Entity '" + gameObject.name + "' attack '"+ target.name + "' and deal " + damagePerAttack + " damage. (hp: "+target.GetComponent<Units>().hp+"/"+target.GetComponent<Units>().totalHealth+").");
-        // if (attackEffect != null)
-        // {
-        //     GameObject effect = Instantiate(attackEffect, target.transform.position + new Vector3(0, 10, 0), Quaternion.identity);
-        //     Destroy(effect, 2f);
-        // }
+    protected virtual void ExecuteAttackDamage()
+    {
+        Units targetUnit = targetUnitsComponent != null ? targetUnitsComponent : target.GetComponent<Units>();
+        if (targetUnit == null)
+            return;
+
+        targetUnit.TakeDamage(damagePerAttack);
+        BugTracker.Info($"Entity '{gameObject.name}' attack '{target.name}' and deal {damagePerAttack} damage. (hp: {targetUnit.hp}/{targetUnit.totalHealth}).");
+    }
+
+    protected virtual void OnAfterAttack()
+    {
     }
 
     public void Die()

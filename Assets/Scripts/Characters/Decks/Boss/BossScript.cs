@@ -7,10 +7,10 @@ public class FirstBoss : Boss
 
     protected override void Start()
     {
-        speed = 1f;
+        speed = 0.8f;
         attackRate = 0.3f;
-        totalHealth = 20f * multiplierTotalHp;
-        damagePerAttack = 4f;
+        totalHealth = 30f * multiplierTotalHp;
+        damagePerAttack = 5f;
         defense = 5f;
 
         manaCost = 10;

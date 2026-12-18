@@ -36,7 +36,7 @@
     },
     {
         "currentlevel": 3,
-        "chaptersBeforeGame": "",
+        "chaptersBeforeGame": "Chapter1/chpt1-2",
         "chaptersAfterGame": "",
         "panelDetail": {
             "levelTitle": "Sentiers de Cendre",
@@ -53,7 +53,7 @@
     },
     {
         "currentlevel": 4,
-        "chaptersBeforeGame": "",
+        "chaptersBeforeGame": "Chapter1/chpt1-3",
         "chaptersAfterGame": "",
         "panelDetail": {
             "levelTitle": "Le Bourdonnement",
@@ -70,7 +70,7 @@
     },
     {
         "currentlevel": 5,
-        "chaptersBeforeGame": "",
+        "chaptersBeforeGame": "Chapter1/chpt1-4",
         "chaptersAfterGame": "",
         "panelDetail": {
             "levelTitle": "Racines Creuses",
@@ -155,18 +155,18 @@
     },
     {
         "currentlevel": 10,
-        "chaptersBeforeGame": "",
+        "chaptersBeforeGame": "Chapter1/chpt1-5",
         "chaptersAfterGame": "",
         "panelDetail": {
             "levelTitle": "Le Seuil de la Reine",
             "levelDescription": "L’approche de son territoire",
-            "totalPhases": 3,
+            "totalPhases": 2,
             "levelZone": "foret"
         },
         "spawnAlgo": {
-            "spawnStartegy": [3, 3, 2],
-            "deck": ["NatureDeck", "NatureDeck", "BossDeck"],
-            "manaCost": [24, 24, 10],
+            "spawnStartegy": [3, 2],
+            "deck": ["NatureDeck", "BossDeck"],
+            "manaCost": [24, 10],
             "difficulty": "hard"
         }
     },

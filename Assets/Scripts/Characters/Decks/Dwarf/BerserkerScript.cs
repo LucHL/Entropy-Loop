@@ -98,9 +98,6 @@ public class Berserker : Dwarf
         if (!isPassifActivate && buffedDwarves.Count == 0)
             return;
 
-        if (GameLogManager.Instance != null)
-            GameLogManager.Instance.AddLog("Berserker reset 'Passif'");
-
         ClearCurrentBuffs();
         isPassifActivate = false;
     }
@@ -133,9 +130,6 @@ public class Berserker : Dwarf
 
         attackRate = baseAttackRate;
         isCapacityActive = false;
-
-        if (GameLogManager.Instance != null)
-            GameLogManager.Instance.AddLog("Berserker reset 'Capacity'");
     }
 
     private IEnumerator AttackSpeedBuffRoutine()
