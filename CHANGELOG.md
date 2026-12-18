@@ -2,6 +2,55 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0] - 2026-12-18
+
+### Added
+- Display stats on enemy & player entity in game
+- By right-clicking to view enemy maps, the player can understand enemy strategies
+- The level selection system is organized in groups of 10
+- Chapters 2 through 5 are available 
+- Add a boss to Level 10
+- Add the Dwarf Deck along with its Capacity and Passif
+- Add the Nature Deck along with its Capacity and Passif
+- Correcting the settings
+
+## Fixed
+- Fixed the issue where the save was lost when returning to the menu
+
+
+## [1.2.0] - 2026-11-12
+
+### Added
+- new UI map
+- 21 levels available
+- new UI menu
+- new UI win / lose
+
+
+## [1.1.0] - 2026-11-12
+
+### Added
+- new UI settings
+- new UI menu
+- new UI Level selection
+- new UI game, mana bar
+- new UI shop
+
+
+## [1.0.0] - 2026-11-07
+
+### Added
+- New UI Menu
+- New music menu
+- New UI Level selection
+- New UI shop
+- New 3D model for Keronas deck
+- Shop in tuto
+
+### Fixed
+- New save data system
+
+
 ## HOTFIX [0.1.8] - 2026-09-09
 
 ### Fixed
