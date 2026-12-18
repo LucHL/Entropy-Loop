@@ -20,6 +20,7 @@ public class ChangeSceneButton : MonoBehaviour
             GameManager.instance.SetNextLevel();
         } else {
             BugTracker.Info("[ChangeScene] Moving to 'Menu'.");
+            GameManager.instance.SetNextLevel();
             LoadingScene.Instance.ChangeScene(sceneName);
         }
     }
