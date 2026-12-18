@@ -1,0 +1,25 @@
+{
+    "dialogues": [
+    {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "La menace semble rester en retrait mais elle ne manque pas de renfort. Keronas semble affronter de plus en plus d'ennemie que se ressemble."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "",
+        "charRightImg": "",
+        "speakerName": "Narrateur",
+        "text": "Ce qui est sur. C'est sur c'est qu'il y a quelque chose derrière ces attaques. Comme un leader."
+    },
+        {
+        "backgroundName": "Background/forest",
+        "charLeftImg": "Keronas/Keronas_idle",
+        "charRightImg": "",
+        "speakerName": "Keronas",
+        "text": "On est a l'opposé du comportement du Void. Jusqu'à il était puissant mais assez prévisible."
+    }
+    ]
+}

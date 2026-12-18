@@ -205,10 +205,6 @@ public class King : Dwarf
         ClearKingBuffs();
         isKingAuraActive = false;
         isPassifActivate = false;
-
-        if (GameLogManager.Instance != null) {
-            GameLogManager.Instance.AddLog("King reset 'Passif'");
-        }
     }
 
     protected override void ResetCapacite()
@@ -217,9 +213,5 @@ public class King : Dwarf
             return;
 
         ClearKingBuffs();
-
-        if (GameLogManager.Instance != null) {
-            GameLogManager.Instance.AddLog("King reset 'Capacity'");
-        }
     }
 }

@@ -87,7 +87,7 @@ public class DataPersistenceManager : MonoBehaviour
                     dataPersistence.SaveData(gameData);
             }
         }
-        
+
         dataHandler.Save(gameData);
         BugTracker.Info("[DataPersistenceManager] Game successfully saved.");
     }

@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using Unity.VisualScripting;
 
 /// <summary>Entropy Loop HUD. Reuses the scene's real cards and gameplay managers.</summary>
 public sealed class EntropyLoopHud : MonoBehaviour
@@ -114,6 +115,11 @@ public sealed class EntropyLoopHud : MonoBehaviour
 
         if (!Input.GetMouseButtonDown(1) || Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
             return;
+
+        if (unit.team == UnitsTeam.Player && !GameLoopManager.instance.isGameRunning) {
+            GameLoopManager.instance.RemoveUnit(unit.gameObject);
+            return;
+        }
 
         inspectingUnit = true;
         var artwork = unit.InspectionCard && unit.InspectionCard.cardImage

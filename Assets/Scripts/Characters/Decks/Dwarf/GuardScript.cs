@@ -103,9 +103,6 @@ public class Guard : Dwarf
         if (!isPassifActivate && buffedDwarves.Count == 0)
             return;
 
-        if (GameLogManager.Instance != null)
-            GameLogManager.Instance.AddLog("Guard reset 'Passif'");
-
         ClearCurrentBuffs();
         isPassifActivate = false;
     }
@@ -136,9 +133,6 @@ public class Guard : Dwarf
 
         shieldHp = 0f;
         isShieldActive = false;
-
-        if (GameLogManager.Instance != null)
-            GameLogManager.Instance.AddLog("Guard reset 'Capacity'");
     }
 
     private IEnumerator ShieldDurationRoutine()
