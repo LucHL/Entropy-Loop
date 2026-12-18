@@ -268,6 +268,10 @@ public class DeckSelectionManager : MonoBehaviour
     {
         GameModeManager.selectedDeck = deck;
 
+        // Le deck choisi est gardé d'une session à l'autre
+        if (DataPersistenceManager.instance != null)
+            DataPersistenceManager.instance.SaveGame();
+
         if (DeckManager.instance != null) {
             DeckManager.instance.SetDeck();
             ShopManager.instance.LoadCards();

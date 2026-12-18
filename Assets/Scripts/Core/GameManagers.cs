@@ -53,14 +53,30 @@ public class GameManager : MonoBehaviour, IDataPersistence
     {
         maxLevelReach = data.maxLevelReach;
         maxLevelFinish = data.maxLevelFinish;
+        GameModeManager.selectedDeck = FindSavedDeck(data.selectedDeckName);
 
         BugTracker.Info("[GameManager] Data loaded into GameManager.");
+    }
+
+    // Retrouve le deck sauvegardé par son nom. Il est ignoré s'il n'existe plus, s'il est caché
+    // de la sélection ou s'il n'est plus débloqué (sauvegarde effacée) : le joueur en choisira un autre.
+    DeckData FindSavedDeck(string deckName)
+    {
+        if (string.IsNullOrEmpty(deckName))
+            return null;
+
+        foreach (DeckData deck in Resources.LoadAll<DeckData>("Decks")) {
+            if (deck.deckName == deckName)
+                return deck.showInSelection && deck.unlockLevel <= maxLevelFinish + 1 ? deck : null;
+        }
+        return null;
     }
 
     public void SaveData(GameData data)
     {
         data.maxLevelReach = maxLevelReach;
         data.maxLevelFinish = maxLevelFinish;
+        data.selectedDeckName = GameModeManager.selectedDeck != null ? GameModeManager.selectedDeck.deckName : "";
 
         BugTracker.Info("[GameManager] Data saved from GameManager.");
     }
