@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -124,13 +125,6 @@ public class GameLoopManager : MonoBehaviour
                 OpenSettings();
             }
         }
-
-        if (!isGameRunning && Input.GetMouseButtonDown(1)
-            && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
-        {
-            var unit = hud ? hud.GetPointedUnit() : null;
-            if (unit && unit.team == UnitsTeam.Player) RemoveUnit(unit.gameObject);
-        }
     }
 
     public void RegisterUnit(GameObject unit, bool isPlayer = false)
@@ -143,7 +137,7 @@ public class GameLoopManager : MonoBehaviour
         BugTracker.Info("New entity add in the list: '" + unit.name + "'.");
     }
 
-    private void RemoveUnit(GameObject unit)
+    public void RemoveUnit(GameObject unit)
     {
         var card = unit.GetComponent<Units>().InspectionCard;
 
