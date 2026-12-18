@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 
 ## Fixed
 - Fixed the issue where the save was lost when returning to the menu
+- Graphicals settings
 
 
 ## [1.2.0] - 2026-11-12
